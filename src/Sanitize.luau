@@ -1,5 +1,7 @@
 --!strict
+
 --[=[
+	@class Sanitize
 	Value normalization helpers for untrusted input.
 
 	Sanitize prepares values for further validation or storage. It does **not**
@@ -96,6 +98,11 @@ end
 	Trims leading and trailing ASCII whitespace (space, tab, newline, carriage
 	return, form feed, and vertical tab).
 
+	```lua
+	local message = Sanitize.trim("  hello world\n")
+	print(message) -- "hello world"
+	```
+
 	@param input string -- Text to trim.
 	@return string -- Trimmed text.
 ]=]
@@ -125,6 +132,12 @@ end
 	U+007F–U+009F. This includes C1 controls such as NEL (U+0085), which takes
 	two bytes in UTF-8. Invalid UTF-8 bytes are also removed, so the result is
 	always valid UTF-8. Printable characters are preserved byte-for-byte.
+
+	```lua
+	local cleaned = Sanitize.removeControlCharacters("hi\0there\127")
+	print(cleaned) -- "hithere"
+	print(Sanitize.removeControlCharacters("ok\255bad")) -- "okbad"
+	```
 
 	@param input string -- Text to normalize.
 	@return string -- Valid UTF-8 text without control characters.
@@ -158,6 +171,12 @@ end
 	The string is truncated at a code-point boundary, never in the middle of a
 	multi-byte character.
 
+	```lua
+	print(Sanitize.limitLength("héllo", 2)) -- "hé"
+	print(Sanitize.limitLength("hello", 10)) -- "hello"
+	print(Sanitize.limitLength("hello", 0)) -- ""
+	```
+
 	@param input string -- Valid UTF-8 text.
 	@param maxLength number -- Maximum number of code points to keep.
 	@return string -- Input prefix of at most `maxLength` code points.
@@ -183,6 +202,13 @@ end
 	Clamps a number to the inclusive range `[min, max]`. `NaN` is rejected with
 	an error. Positive infinity clamps to `max`, and negative infinity clamps
 	to `min`.
+
+	```lua
+	print(Sanitize.clampNumber(150, 0, 100)) -- 100
+	print(Sanitize.clampNumber(-5, 0, 100)) -- 0
+	local ok = pcall(Sanitize.clampNumber, 0 / 0, 0, 100)
+	print(ok) -- false
+	```
 
 	@param value number -- Number to clamp; must not be NaN.
 	@param min number -- Finite lower bound.
@@ -218,6 +244,13 @@ end
 	This is normalization only. It does not filter profanity, personal
 	information, or inappropriate content; use Roblox's text filtering before
 	displaying player-authored text to other players.
+
+	```lua
+	local clean = Sanitize.text("  hello\0 world  ", { maxLength = 11 })
+	print(clean) -- "hello world"
+	local noTrim = Sanitize.text("  spaced  ", { trim = false, removeControls = false })
+	print(noTrim) -- "  spaced  "
+	```
 
 	@param input string -- Untrusted text.
 	@param options TextOptions? -- `maxLength` (default 256), `trim`, `removeControls`.

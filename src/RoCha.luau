@@ -31,6 +31,8 @@ end
 local Schema = load("Schema")
 local Sanitize = load("Sanitize")
 local Guard = load("Guard")
+local Detection = load("Detection")
+local Crypto = load("Crypto")
 
 --[=[
 	Semantic version of the installed RoCha package.
@@ -63,6 +65,24 @@ RoCha.Sanitize = Sanitize
 	@readonly
 ]=]
 RoCha.Guard = Guard
+
+--[=[
+	Optional, best-effort client-side tripwires. Advisory only: reports never
+	kick or ban, can be bypassed, and may be false positives.
+	@prop Detection Detection
+	@within RoCha
+	@readonly
+]=]
+RoCha.Detection = Detection
+
+--[=[
+	Cryptographic primitives: Base64, SHA-256, HKDF-SHA256, ChaCha20-Poly1305,
+	AES-256-GCM, Ed25519, X25519, and entropy-provider random bytes.
+	@prop Crypto Crypto
+	@within RoCha
+	@readonly
+]=]
+RoCha.Crypto = Crypto
 
 table.freeze(RoCha)
 

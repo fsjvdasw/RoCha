@@ -1,6 +1,17 @@
 --!strict
 -- Zod-style schema validation for Roblox values.
 
+--[=[
+	@class Schema
+	Zod-style schema validation for Roblox values.
+
+	Every validator returns a frozen schema object with `parse(value, options?)`
+	(throwing a `ValidationError` with structured `issues`) and
+	`safeParse(value, options?)` (returning `{ success = true, data = ... }` or
+	`{ success = false, error = ... }`). Object schemas reject unknown keys by
+	default, numbers must be finite, and oversized strings and tables are
+	rejected with clear error paths.
+]=]
 local Schema = {}
 
 export type Path = { string | number }
@@ -97,9 +108,7 @@ local LIMITS = table.freeze({
 --[=[
 	Default parser limits. All three can be overridden per call through
 	`parse(value, options)` or `safeParse(value, options)`.
-	@prop maxStringLength number
-	@prop maxTableEntries number
-	@prop maxDepth number
+	@prop limits { maxStringLength: number, maxTableEntries: number, maxDepth: number }
 	@within Schema
 	@readonly
 ]=]
@@ -261,6 +270,15 @@ end
 
 --[=[
 	Accepts a string, optionally bounded by length.
+
+	```lua
+	local name = Schema.string({ min = 1, max = 32 })
+	local result = name.safeParse("Ada")
+	-- result.success == true, result.data == "Ada"
+	local bad = name.safeParse("")
+	-- bad.success == false, bad.error.issues[1].code == "too_small"
+	```
+
 	@param options StringOptions? -- `min`, `max`, and `length` bounds.
 	@return Schema<string>
 ]=]
@@ -305,6 +323,15 @@ end
 
 --[=[
 	Accepts a finite number. NaN and both infinities are always rejected.
+
+	```lua
+	local age = Schema.number({ min = 0, max = 150, integer = true })
+	age.parse(36) -- 36
+	local result = age.safeParse(1.5)
+	-- result.success == false, result.error.issues[1].code == "invalid_type"
+	print(age.safeParse(0 / 0).success) -- false
+	```
+
 	@param options NumberOptions? -- `min`, `max`, and `integer`.
 	@return Schema<number>
 ]=]
@@ -354,6 +381,13 @@ end
 
 --[=[
 	Accepts a boolean.
+
+	```lua
+	local flag = Schema.boolean()
+	flag.parse(true) -- true
+	print(flag.safeParse("true").success) -- false
+	```
+
 	@return Schema<boolean>
 ]=]
 function Schema.boolean(): Schema<boolean>
@@ -368,6 +402,13 @@ end
 
 --[=[
 	Accepts one exact primitive value.
+
+	```lua
+	local version = Schema.literal(1)
+	version.parse(1) -- 1
+	print(version.safeParse(2).success) -- false
+	```
+
 	@param expected string | number | boolean -- The only accepted value. Must be finite.
 	@return Schema<any>
 ]=]
@@ -392,6 +433,13 @@ end
 
 --[=[
 	Accepts one of a non-empty list of primitive values.
+
+	```lua
+	local role = Schema.enum({ "admin", "moderator", "player" })
+	role.parse("player") -- "player"
+	print(role.safeParse("owner").success) -- false
+	```
+
 	@param values { any } -- Allowed string, boolean, or finite number values.
 	@return Schema<any>
 ]=]
@@ -435,6 +483,14 @@ end
 
 --[=[
 	Accepts a dense array whose elements match `item`.
+
+	```lua
+	local scores = Schema.array(Schema.number({ min = 0 }), { min = 1, max = 10 })
+	scores.parse({ 3, 5, 8 }) -- { 3, 5, 8 }
+	local result = scores.safeParse({ 3, "five" })
+	-- result.success == false, result.error.issues[1].path == { 2 }
+	```
+
 	@param item Schema<T> -- Schema for each element.
 	@param options ArrayOptions? -- `min` and `max` element counts.
 	@return Schema<{ T }>
@@ -517,6 +573,21 @@ end
 --[=[
 	Accepts a table with string keys matching `shape`. Unknown keys fail by
 	default; use `object(shape, { unknownKeys = "strip" })` to drop them instead.
+
+	```lua
+	local user = Schema.object({
+		name = Schema.string({ min = 1, max = 32 }),
+		age = Schema.optional(Schema.number({ min = 0, integer = true })),
+	})
+	local result = user.safeParse({ name = "Ada", age = 36 })
+	-- result.success == true
+	local strict = user.safeParse({ name = "Ada", extra = true })
+	-- strict.success == false, strict.error.issues[1].code == "unrecognized_key"
+
+	local lenient = Schema.object({ name = Schema.string() }, { unknownKeys = "strip" })
+	lenient.parse({ name = "Ada", extra = true }) -- { name = "Ada" }
+	```
+
 	@param shape Shape -- Map of key names to schemas.
 	@param options ObjectOptions? -- `unknownKeys` is `"reject"` (default) or `"strip"`.
 	@return Schema<{ [string]: any }>
@@ -610,6 +681,17 @@ end
 
 --[=[
 	Accepts a table whose keys and values match the given schemas.
+
+	```lua
+	local inventory = Schema.map(
+		Schema.string({ min = 1 }),
+		Schema.number({ min = 0, integer = true })
+	)
+	inventory.parse({ wood = 4, stone = 10 }) -- { wood = 4, stone = 10 }
+	local result = inventory.safeParse({ wood = -1 })
+	-- result.success == false, result.error.issues[1].path == { "wood" }
+	```
+
 	@param keySchema Schema<K> -- Schema for each key.
 	@param valueSchema Schema<V> -- Schema for each value.
 	@param options MapOptions? -- `min` and `max` entry counts.
@@ -695,6 +777,15 @@ end
 
 --[=[
 	Accepts a value that matches at least one schema in the list.
+
+	```lua
+	local id = Schema.union({ Schema.string({ min = 1 }), Schema.number({ integer = true }) })
+	id.parse("abc") -- "abc"
+	id.parse(42) -- 42
+	local result = id.safeParse(false)
+	-- result.success == false, result.error.issues[1].code == "invalid_union"
+	```
+
 	@param schemas { Schema<any> } -- Non-empty list of alternatives.
 	@return Schema<any>
 ]=]
@@ -730,11 +821,8 @@ function Schema.union(schemas: { Schema<any> }): Schema<any>
 	end)
 end
 
---[=[
-	Allows `nil` in addition to the wrapped schema. Useful for optional object keys.
-	@param schema Schema<T> -- Schema to wrap.
-	@return Schema<T?>
-]=]
+-- Allows `nil` in addition to the wrapped schema. Useful for optional object keys.
+-- See `Schema.optional` for docs.
 optional = function(schema: Schema<any>): Schema<any>
 	if not isSchema(schema) then
 		error("Invalid optional schema: expected a RoCha Schema", 0)
@@ -747,6 +835,19 @@ optional = function(schema: Schema<any>): Schema<any>
 	end)
 end
 
+--[=[
+	Allows `nil` in addition to the wrapped schema. Useful for optional object keys.
+
+	```lua
+	local nickname = Schema.optional(Schema.string({ max = 20 }))
+	nickname.parse(nil) -- nil
+	nickname.parse("Ace") -- "Ace"
+	print(nickname.safeParse(5).success) -- false
+	```
+
+	@param schema Schema<T> -- Schema to wrap.
+	@return Schema<T?>
+]=]
 function Schema.optional<T>(schema: Schema<T>): Schema<T?>
 	return optional(schema) :: Schema<T?>
 end
@@ -768,6 +869,13 @@ end
 
 --[=[
 	Accepts a Roblox `Vector3` whose components are finite. Must be used in Roblox.
+
+	```lua
+	local position = Schema.Vector3()
+	position.parse(Vector3.new(1, 2, 3)) -- Vector3.new(1, 2, 3)
+	print(position.safeParse("not a vector").success) -- false
+	```
+
 	@return Schema<any>
 ]=]
 function Schema.Vector3(): Schema<any>
@@ -785,6 +893,13 @@ end
 
 --[=[
 	Accepts a Roblox `CFrame` whose components are finite. Must be used in Roblox.
+
+	```lua
+	local frame = Schema.CFrame()
+	frame.parse(CFrame.new(1, 2, 3)) -- CFrame.new(1, 2, 3)
+	print(frame.safeParse(Vector3.new(1, 2, 3)).success) -- false
+	```
+
 	@return Schema<any>
 ]=]
 function Schema.CFrame(): Schema<any>
@@ -808,6 +923,17 @@ end
 --[=[
 	Accepts a Roblox `Instance`, optionally restricted by class name. By default
 	subclasses pass via `IsA`; set `exact = true` to require an exact `ClassName`.
+
+	```lua
+	local partSchema = Schema.Instance("BasePart")
+	local part = Instance.new("Part")
+	partSchema.parse(part) -- the Part instance
+	print(partSchema.safeParse("Part").success) -- false
+
+	local exact = Schema.Instance("Part", { exact = true })
+	print(exact.safeParse(part).success) -- true
+	```
+
 	@param className string? -- Class name to check, e.g. `"Part"` or `"BasePart"`.
 	@param options InstanceOptions? -- `exact` (default `false`).
 	@return Schema<any>

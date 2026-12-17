@@ -9,6 +9,9 @@ local specModules = {
 	"./specs/schema.spec",
 	"./specs/sanitize.spec",
 	"./specs/guard.spec",
+	"./specs/detection.spec",
+	"./specs/crypto.spec",
+	"./specs/crypto-internal.spec",
 }
 
 for _, spec in specModules do

@@ -1,5 +1,7 @@
 --!strict
+
 --[=[
+	@class Guard
 	Server-side helpers for wiring untrusted remotes safely.
 
 	Guard wraps a `RemoteEvent` or `RemoteFunction` callback and, for every
@@ -425,6 +427,34 @@ end
 	`handler(player, parsedArgs...)` only after every check passes. Returning
 	`nil` from the wrapped callback indicates rejection.
 
+	```lua
+	-- ServerScriptService
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local RoCha = require(ReplicatedStorage:WaitForChild("RoCha"))
+
+	local purchase = Instance.new("RemoteEvent")
+	purchase.Name = "Purchase"
+	purchase.Parent = ReplicatedStorage
+
+	local handle = RoCha.Guard.bindEvent(purchase, {
+		schemas = {
+			RoCha.Schema.string({ min = 1, max = 32 }), -- item id
+			RoCha.Schema.number({ min = 1, max = 10, integer = true }), -- quantity
+		},
+		rateLimit = { maxCalls = 5, windowSeconds = 1 },
+		permission = function(player, args)
+			return player:GetAttribute("CanPurchase") == true
+		end,
+		onViolation = function(violation)
+			print(violation.kind, violation.player.Name)
+		end,
+	}, function(player, itemId, quantity)
+		print(player.Name, "bought", quantity, itemId)
+	end)
+
+	handle.disconnect() -- stop guarding the remote
+	```
+
 	@param remote any -- A `RemoteEvent` (or compatible object with `OnServerEvent:Connect`).
 	@param options GuardOptions? -- Schemas, permission, rate limit, and reporting options.
 	@param handler Handler -- Trusted server callback receiving parsed arguments.
@@ -462,6 +492,32 @@ end
 	the handler. The returned handle's `disconnect()` restores the previous
 	`OnServerInvoke` value if it has not been replaced in the meantime.
 
+	```lua
+	-- ServerScriptService
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local RoCha = require(ReplicatedStorage:WaitForChild("RoCha"))
+
+	local getProfile = Instance.new("RemoteFunction")
+	getProfile.Name = "GetProfile"
+	getProfile.Parent = ReplicatedStorage
+
+	local handle = RoCha.Guard.bindFunction(getProfile, {
+		schemas = {
+			RoCha.Schema.number({ min = 1, max = 100, integer = true }), -- page
+		},
+		rateLimit = { maxCalls = 10, windowSeconds = 1 },
+		onViolation = function(violation)
+			warn(`Rejected {violation.kind} from {violation.player.Name}`)
+		end,
+	}, function(player, page)
+		return { name = player.Name, page = page }
+	end)
+
+	-- A client calling getProfile:InvokeServer(1) receives the table;
+	-- rejected calls return nil without running the handler.
+	handle.disconnect()
+	```
+
 	@param remote any -- A `RemoteFunction` (or compatible object with `OnServerInvoke`).
 	@param options GuardOptions? -- Schemas, permission, rate limit, and reporting options.
 	@param handler Handler -- Trusted server callback receiving parsed arguments.
@@ -497,6 +553,25 @@ end
 	`RemoteEvent`. Detection uses `ClassName == "RemoteFunction"` or an
 	existing `OnServerInvoke` callback; otherwise the remote is treated as an
 	event.
+
+	```lua
+	-- Bind whichever kind of remote is given.
+	local ReplicatedStorage = game:GetService("ReplicatedStorage")
+	local RoCha = require(ReplicatedStorage:WaitForChild("RoCha"))
+
+	local remote = Instance.new("RemoteEvent")
+	remote.Name = "Ping"
+	remote.Parent = ReplicatedStorage
+
+	local handle = RoCha.Guard.bind(remote, {
+		schemas = {}, -- no client arguments are accepted
+		rateLimit = { maxCalls = 10, windowSeconds = 1 },
+	}, function(player)
+		print(player.Name, "pinged")
+	end)
+
+	handle.disconnect()
+	```
 
 	@param remote any -- A `RemoteEvent` or `RemoteFunction`.
 	@param options GuardOptions? -- Schemas, permission, rate limit, and reporting options.

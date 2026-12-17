@@ -6,3 +6,18 @@ license = "MIT"
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
 version = "0.1.0"
+homepage = "https://fsjvdasw.github.io/RoCha/"
+repository = "https://github.com/fsjvdasw/RoCha"
+exclude = [
+	"build",
+	"build/**",
+	"tests",
+	"tests/**",
+	"moonwave.toml",
+	"sourcemap.json",
+	"rokit.toml",
+	"selene.toml",
+	"stylua.toml",
+	".github",
+	".github/**",
+]

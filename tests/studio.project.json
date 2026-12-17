@@ -14,6 +14,57 @@
 				},
 				"Guard": {
 					"$path": "../src/Guard.luau"
+				},
+				"Detection": {
+					"$path": "../src/Detection.luau"
+				},
+				"Crypto": {
+					"$path": "../src/Crypto.luau",
+					"Base64": {
+						"$path": "../src/crypto/Base64.luau"
+					},
+					"Bytes": {
+						"$path": "../src/crypto/Bytes.luau"
+					},
+					"NonceSequence": {
+						"$path": "../src/crypto/NonceSequence.luau"
+					},
+					"Aes256": {
+						"$path": "../src/crypto/Aes256.luau"
+					},
+					"Field25519": {
+						"$path": "../src/crypto/Field25519.luau"
+					},
+					"Sha256": {
+						"$path": "../src/crypto/Sha256.luau"
+					},
+					"Sha512": {
+						"$path": "../src/crypto/Sha512.luau"
+					},
+					"Hkdf": {
+						"$path": "../src/crypto/Hkdf.luau"
+					},
+					"ChaCha20": {
+						"$path": "../src/crypto/ChaCha20.luau"
+					},
+					"Poly1305": {
+						"$path": "../src/crypto/Poly1305.luau"
+					},
+					"ChaCha20Poly1305": {
+						"$path": "../src/crypto/ChaCha20Poly1305.luau"
+					},
+					"Aes256Gcm": {
+						"$path": "../src/crypto/Aes256Gcm.luau"
+					},
+					"Random": {
+						"$path": "../src/crypto/Random.luau"
+					},
+					"Ed25519": {
+						"$path": "../src/crypto/Ed25519.luau"
+					},
+					"X25519": {
+						"$path": "../src/crypto/X25519.luau"
+					}
 				}
 			},
 			"RoChaTests": {
