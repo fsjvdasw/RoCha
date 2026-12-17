@@ -1,0 +1,8 @@
+[package]
+name = "fsjvdasw/rocha"
+description = "A free, open-source security toolkit for Roblox: schema validation, sanitization, remote guards, detection hooks, and cryptography."
+authors = ["fsjvdasw"]
+license = "MIT"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+version = "0.1.0"

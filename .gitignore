@@ -1,0 +1,19 @@
+# Dependencies
+/Packages/
+/ServerPackages/
+/DevPackages/
+/wally.lock
+
+# Build outputs
+/build/
+/out/
+/sourcemap.json
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# Moonwave / Docusaurus
+/moonwave/build/
+/.docusaurus/
+/node_modules/

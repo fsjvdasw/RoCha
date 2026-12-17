@@ -1,0 +1,27 @@
+{
+	"name": "RoCha-Studio-Tests",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"RoCha": {
+				"$path": "../src"
+			},
+			"RoChaTests": {
+				"$className": "Folder",
+				"Harness": {
+					"$path": "harness.luau"
+				},
+				"Specs": {
+					"$path": "studio/specs"
+				}
+			}
+		},
+		"ServerScriptService": {
+			"$className": "ServerScriptService",
+			"RoChaTestRunner": {
+				"$path": "studio/Runner.server.luau"
+			}
+		}
+	}
+}

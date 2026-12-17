@@ -1,0 +1,14 @@
+title = "RoCha"
+gitRepoUrl = "https://github.com/fsjvdasw/RoCha"
+gitSourceBranch = "main"
+classOrder = []
+
+[docusaurus]
+organizationName = "fsjvdasw"
+projectName = "RoCha"
+url = "https://fsjvdasw.github.io"
+baseUrl = "/RoCha/"
+tagline = "A free, open-source security toolkit for Roblox"
+
+[footer]
+copyright = "Copyright © 2026 RoCha contributors. Built with Moonwave and Docusaurus."
