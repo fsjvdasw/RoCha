@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocs=self.webpackChunkdocs||[]).push([[3204],{84410:s=>{s.exports=JSON.parse('{"sourceUrl":"https://github.com/fsjvdasw/RoCha/blob/main","baseUrl":"/RoCha/","classOrder":[],"apiCategories":[]}')}}]);

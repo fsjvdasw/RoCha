@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkdocs=self.webpackChunkdocs||[]).push([[386],{6428:e=>{e.exports=JSON.parse('[{"value":"Functions","id":"functions","level":2},{"value":".derive","id":"derive","level":3},{"value":".expand","id":"expand","level":3},{"value":".extract","id":"extract","level":3}]')}}]);
