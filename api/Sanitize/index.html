@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="plugin-moonwave plugin-id-moonwave" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.1">
+<title data-rh="true">Sanitize | RoCha</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://fsjvdasw.github.io/RoCha/api/Sanitize"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="Sanitize | RoCha"><meta data-rh="true" name="description" content="Value normalization helpers for untrusted input.
+
+Sanitize prepares values for further validation or storage. It does **not**
+moderate content and is not a replacement for Roblox&#x27;s text filtering
+(`TextService:FilterStringAsync`) for player-visible text."><meta data-rh="true" property="og:description" content="Value normalization helpers for untrusted input.
+
+Sanitize prepares values for further validation or storage. It does **not**
+moderate content and is not a replacement for Roblox&#x27;s text filtering
+(`TextService:FilterStringAsync`) for player-visible text."><link data-rh="true" rel="canonical" href="https://fsjvdasw.github.io/RoCha/api/Sanitize"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/RoCha/api/Sanitize" hreflang="en"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/RoCha/api/Sanitize" hreflang="x-default"><link rel="stylesheet" href="/RoCha/assets/css/styles.e8e96400.css">
+<script src="/RoCha/assets/js/runtime~main.145849b1.js" defer="defer"></script>
+<script src="/RoCha/assets/js/main.d654d555.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/RoCha/"><b class="navbar__title text--truncate">RoCha</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/RoCha/api/">API</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/fsjvdasw/RoCha" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search"><span aria-label="expand searchbar" role="button" class="search-icon" tabindex="0"></span><input id="search_input_react" type="search" placeholder="Loading..." aria-label="Search" class="navbar__search-input search-bar" disabled=""></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0 docPageContainer_wNNk"><div class="docPage_Dpn1"><div class="docSidebarContainer_o_re"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Aes256Gcm"><span title="​Aes256​Gcm" class="linkLabel_WmDU">​Aes256​Gcm</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Base64"><span title="​Base64" class="linkLabel_WmDU">​Base64</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/ChaCha20Poly1305"><span title="​Cha​Cha20​Poly1305" class="linkLabel_WmDU">​Cha​Cha20​Poly1305</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Crypto"><span title="​Crypto" class="linkLabel_WmDU">​Crypto</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Detection"><span title="​Detection" class="linkLabel_WmDU">​Detection</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Ed25519"><span title="​Ed25519" class="linkLabel_WmDU">​Ed25519</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Guard"><span title="​Guard" class="linkLabel_WmDU">​Guard</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Hkdf"><span title="​Hkdf" class="linkLabel_WmDU">​Hkdf</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Random"><span title="​Random" class="linkLabel_WmDU">​Random</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/RoCha"><span title="​Ro​Cha" class="linkLabel_WmDU">​Ro​Cha</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" href="/RoCha/api/Sanitize"><span title="​Sanitize" class="linkLabel_WmDU">​Sanitize</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Schema"><span title="​Schema" class="linkLabel_WmDU">​Schema</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Sha256"><span title="​Sha256" class="linkLabel_WmDU">​Sha256</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/X25519"><span title="​X25519" class="linkLabel_WmDU">​X25519</span></a></li></ul></nav></div></div><main class="docMainContainer_HJE1"><div class="container padding-vert--lg"><div class="row"><div class="col docItemCol_MU3C"><div class="docItemContainer_Wv98"><article><div class="member_J0w1 markdown"><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_oUs_"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><header><h1 class="docTitle_mZRt" style="text-decoration:none"><span style="display:inline-block">Sanitize</span></h1><div class="luaClassTags_EipM"></div><div>
+<p>Value normalization helpers for untrusted input.</p>
+<p>
+  Sanitize prepares values for further validation or storage. It does <strong>not</strong>
+  moderate content and is not a replacement for Roblox's text filtering
+  (<code>TextService:FilterStringAsync</code>) for player-visible text.
+</p>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trim"><code style="text-decoration:none">trim</code><a href="#trim" class="hash-link" aria-label="Direct link to trim" title="Direct link to trim" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Sanitize.luau#L109"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Sanitize<!-- -->.</code><code class="green_DgR4">trim</code><code>(</code><div class="inset_uKQm"><div><code>input<!-- -->: </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
+<p>Text to trim.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
+<p>Trimmed text.</p>
+</span></span></div><div>
+<p>
+  Trims leading and trailing ASCII whitespace (space, tab, newline, carriage
+  return, form feed, and vertical tab).
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> message <span class="token operator">=</span> Sanitize<span class="token punctuation">.</span><span class="token function">trim</span><span class="token punctuation">(</span><span class="token string">"  hello world\n"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>message<span class="token punctuation">)</span> <span class="token comment">-- "hello world"</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="removeControlCharacters"><code style="text-decoration:none">removeControlCharacters</code><a href="#removeControlCharacters" class="hash-link" aria-label="Direct link to removeControlCharacters" title="Direct link to removeControlCharacters" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Sanitize.luau#L145"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Sanitize<!-- -->.</code><code class="green_DgR4">removeControlCharacters</code><code>(</code><div class="inset_uKQm"><div><code>input<!-- -->: </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
+<p>Text to normalize.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
+<p>Valid UTF-8 text without control characters.</p>
+</span></span></div><div>
+<p>
+  Removes Unicode general-category Cc control characters: U+0000–U+001F and
+  U+007F–U+009F. This includes C1 controls such as NEL (U+0085), which takes
+  two bytes in UTF-8. Invalid UTF-8 bytes are also removed, so the result is
+  always valid UTF-8. Printable characters are preserved byte-for-byte.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> cleaned <span class="token operator">=</span> Sanitize<span class="token punctuation">.</span><span class="token function">removeControlCharacters</span><span class="token punctuation">(</span><span class="token string">"hi\0there\127"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>cleaned<span class="token punctuation">)</span> <span class="token comment">-- "hithere"</span>
+<span class="token function">print</span><span class="token punctuation">(</span>Sanitize<span class="token punctuation">.</span><span class="token function">removeControlCharacters</span><span class="token punctuation">(</span><span class="token string">"ok\255bad"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- "okbad"</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="limitLength"><code style="text-decoration:none">limitLength</code><a href="#limitLength" class="hash-link" aria-label="Direct link to limitLength" title="Direct link to limitLength" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Sanitize.luau#L184"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Sanitize<!-- -->.</code><code class="green_DgR4">limitLength</code><code>(</code><div class="inset_uKQm"><div><code>input<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Valid UTF-8 text.</p>
+</span></span></div><div><code>maxLength<!-- -->: </code><code class="blue_P4bS">number</code><span class="inlineDescription_G7Er">-- <span>
+<p>Maximum number of code points to keep.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
+<p>Input prefix of at most <code>maxLength</code> code points.</p>
+</span></span></div><div>
+<p>
+  Limits a valid UTF-8 string to at most <code>maxLength</code> Unicode code points.
+  The string is truncated at a code-point boundary, never in the middle of a
+  multi-byte character.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token function">print</span><span class="token punctuation">(</span>Sanitize<span class="token punctuation">.</span><span class="token function">limitLength</span><span class="token punctuation">(</span><span class="token string">"héllo"</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- "hé"</span>
+<span class="token function">print</span><span class="token punctuation">(</span>Sanitize<span class="token punctuation">.</span><span class="token function">limitLength</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- "hello"</span>
+<span class="token function">print</span><span class="token punctuation">(</span>Sanitize<span class="token punctuation">.</span><span class="token function">limitLength</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- ""</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="clampNumber"><code style="text-decoration:none">clampNumber</code><a href="#clampNumber" class="hash-link" aria-label="Direct link to clampNumber" title="Direct link to clampNumber" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Sanitize.luau#L218"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Sanitize<!-- -->.</code><code class="green_DgR4">clampNumber</code><code>(</code><div class="inset_uKQm"><div><code>value<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Number to clamp; must not be NaN.</p>
+</span></span></div><div><code>min<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Finite lower bound.</p>
+</span></span></div><div><code>max<!-- -->: </code><code class="blue_P4bS">number</code><span class="inlineDescription_G7Er">-- <span>
+<p>Finite upper bound; must be >= <code>min</code>.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">number</code><span class="inlineDescription_G7Er">-- <span>
+<p>Value within <code>[min, max]</code>.</p>
+</span></span></div><div>
+<p>
+  Clamps a number to the inclusive range <code>[min, max]</code>. <code>NaN</code> is rejected with
+  an error. Positive infinity clamps to <code>max</code>, and negative infinity clamps
+  to <code>min</code>.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token function">print</span><span class="token punctuation">(</span>Sanitize<span class="token punctuation">.</span><span class="token function">clampNumber</span><span class="token punctuation">(</span><span class="token number">150</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- 100</span>
+<span class="token function">print</span><span class="token punctuation">(</span>Sanitize<span class="token punctuation">.</span><span class="token function">clampNumber</span><span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- 0</span>
+<span class="token keyword">local</span> ok <span class="token operator">=</span> <span class="token function">pcall</span><span class="token punctuation">(</span>Sanitize<span class="token punctuation">.</span>clampNumber<span class="token punctuation">,</span> <span class="token number">0</span> <span class="token operator">/</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>ok<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="text"><code style="text-decoration:none">text</code><a href="#text" class="hash-link" aria-label="Direct link to text" title="Direct link to text" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Sanitize.luau#L259"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Sanitize<!-- -->.</code><code class="green_DgR4">text</code><code>(</code><div class="inset_uKQm"><div><code>input<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Untrusted text.</p>
+</span></span></div><div><code>options<!-- -->: </code><code class="blue_P4bS">TextOptions?</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>maxLength</code> (default 256), <code>trim</code>, <code>removeControls</code>.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
+<p>Normalized text no longer than <code>maxLength</code> code points.</p>
+</span></span></div><div>
+<p>
+  Normalizes a text string through the default safety pipeline: trim ASCII
+  whitespace, remove Unicode Cc control characters (and invalid UTF-8), then
+  limit the result to a number of Unicode code points.
+</p>
+<p>
+  This is normalization only. It does not filter profanity, personal
+  information, or inappropriate content; use Roblox's text filtering before
+  displaying player-authored text to other players.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> clean <span class="token operator">=</span> Sanitize<span class="token punctuation">.</span><span class="token function">text</span><span class="token punctuation">(</span><span class="token string">"  hello\0 world  "</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> maxLength <span class="token operator">=</span> <span class="token number">11</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>clean<span class="token punctuation">)</span> <span class="token comment">-- "hello world"</span>
+<span class="token keyword">local</span> noTrim <span class="token operator">=</span> Sanitize<span class="token punctuation">.</span><span class="token function">text</span><span class="token punctuation">(</span><span class="token string">"  spaced  "</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> trim <span class="token operator">=</span> <span class="token keyword">false</span><span class="token punctuation">,</span> removeControls <span class="token operator">=</span> <span class="token keyword">false</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>noTrim<span class="token punctuation">)</span> <span class="token comment">-- "  spaced  "</span>
+</code></pre>
+</div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
+    &quot;functions&quot;: [
+        {
+            &quot;name&quot;: &quot;trim&quot;,
+            &quot;desc&quot;: &quot;Trims leading and trailing ASCII whitespace (space, tab, newline, carriage\nreturn, form feed, and vertical tab).\n\n```lua\nlocal message = Sanitize.trim(\&quot;  hello world\\n\&quot;)\nprint(message) -- \&quot;hello world\&quot;\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;input&quot;,
+                    &quot;desc&quot;: &quot;Text to trim.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;Trimmed text.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 109,
+                &quot;path&quot;: &quot;src/Sanitize.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;removeControlCharacters&quot;,
+            &quot;desc&quot;: &quot;Removes Unicode general-category Cc control characters: U+0000–U+001F and\nU+007F–U+009F. This includes C1 controls such as NEL (U+0085), which takes\ntwo bytes in UTF-8. Invalid UTF-8 bytes are also removed, so the result is\nalways valid UTF-8. Printable characters are preserved byte-for-byte.\n\n```lua\nlocal cleaned = Sanitize.removeControlCharacters(\&quot;hi\\0there\\127\&quot;)\nprint(cleaned) -- \&quot;hithere\&quot;\nprint(Sanitize.removeControlCharacters(\&quot;ok\\255bad\&quot;)) -- \&quot;okbad\&quot;\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;input&quot;,
+                    &quot;desc&quot;: &quot;Text to normalize.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;Valid UTF-8 text without control characters.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 145,
+                &quot;path&quot;: &quot;src/Sanitize.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;limitLength&quot;,
+            &quot;desc&quot;: &quot;Limits a valid UTF-8 string to at most `maxLength` Unicode code points.\nThe string is truncated at a code-point boundary, never in the middle of a\nmulti-byte character.\n\n```lua\nprint(Sanitize.limitLength(\&quot;héllo\&quot;, 2)) -- \&quot;hé\&quot;\nprint(Sanitize.limitLength(\&quot;hello\&quot;, 10)) -- \&quot;hello\&quot;\nprint(Sanitize.limitLength(\&quot;hello\&quot;, 0)) -- \&quot;\&quot;\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;input&quot;,
+                    &quot;desc&quot;: &quot;Valid UTF-8 text.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;maxLength&quot;,
+                    &quot;desc&quot;: &quot;Maximum number of code points to keep.&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;Input prefix of at most `maxLength` code points.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 184,
+                &quot;path&quot;: &quot;src/Sanitize.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;clampNumber&quot;,
+            &quot;desc&quot;: &quot;Clamps a number to the inclusive range `[min, max]`. `NaN` is rejected with\nan error. Positive infinity clamps to `max`, and negative infinity clamps\nto `min`.\n\n```lua\nprint(Sanitize.clampNumber(150, 0, 100)) -- 100\nprint(Sanitize.clampNumber(-5, 0, 100)) -- 0\nlocal ok = pcall(Sanitize.clampNumber, 0 / 0, 0, 100)\nprint(ok) -- false\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;value&quot;,
+                    &quot;desc&quot;: &quot;Number to clamp; must not be NaN.&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;min&quot;,
+                    &quot;desc&quot;: &quot;Finite lower bound.&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;max&quot;,
+                    &quot;desc&quot;: &quot;Finite upper bound; must be &gt;= `min`.&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;Value within `[min, max]`.&quot;,
+                    &quot;lua_type&quot;: &quot;number&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 218,
+                &quot;path&quot;: &quot;src/Sanitize.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;text&quot;,
+            &quot;desc&quot;: &quot;Normalizes a text string through the default safety pipeline: trim ASCII\nwhitespace, remove Unicode Cc control characters (and invalid UTF-8), then\nlimit the result to a number of Unicode code points.\n\nThis is normalization only. It does not filter profanity, personal\ninformation, or inappropriate content; use Roblox&#x27;s text filtering before\ndisplaying player-authored text to other players.\n\n```lua\nlocal clean = Sanitize.text(\&quot;  hello\\0 world  \&quot;, { maxLength = 11 })\nprint(clean) -- \&quot;hello world\&quot;\nlocal noTrim = Sanitize.text(\&quot;  spaced  \&quot;, { trim = false, removeControls = false })\nprint(noTrim) -- \&quot;  spaced  \&quot;\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;input&quot;,
+                    &quot;desc&quot;: &quot;Untrusted text.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;`maxLength` (default 256), `trim`, `removeControls`.&quot;,
+                    &quot;lua_type&quot;: &quot;TextOptions?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;Normalized text no longer than `maxLength` code points.&quot;,
+                    &quot;lua_type&quot;: &quot;string&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 259,
+                &quot;path&quot;: &quot;src/Sanitize.luau&quot;
+            }
+        }
+    ],
+    &quot;properties&quot;: [],
+    &quot;types&quot;: [],
+    &quot;name&quot;: &quot;Sanitize&quot;,
+    &quot;desc&quot;: &quot;Value normalization helpers for untrusted input.\n\nSanitize prepares values for further validation or storage. It does **not**\nmoderate content and is not a replacement for Roblox&#x27;s text filtering\n(`TextService:FilterStringAsync`) for player-visible text.&quot;,
+    &quot;source&quot;: {
+        &quot;line&quot;: 11,
+        &quot;path&quot;: &quot;src/Sanitize.luau&quot;
+    }
+}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#clampNumber" class="table-of-contents__link toc-highlight">.clampNumber</a></li><li><a href="#limitLength" class="table-of-contents__link toc-highlight">.limitLength</a></li><li><a href="#removeControlCharacters" class="table-of-contents__link toc-highlight">.removeControlCharacters</a></li><li><a href="#text" class="table-of-contents__link toc-highlight">.text</a></li><li><a href="#trim" class="table-of-contents__link toc-highlight">.trim</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 RoCha contributors. Built with Moonwave and Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

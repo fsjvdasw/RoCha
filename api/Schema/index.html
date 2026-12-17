@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="plugin-moonwave plugin-id-moonwave" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.1">
+<title data-rh="true">Schema | RoCha</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://fsjvdasw.github.io/RoCha/api/Schema"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="Schema | RoCha"><meta data-rh="true" name="description" content="Zod-style schema validation for Roblox values.
+
+Every validator returns a frozen schema object with `parse(value, options?)`
+(throwing a `ValidationError` with structured `issues`) and
+`safeParse(value, options?)` (returning `{ success = true, data = ... }` or
+`{ success = false, error = ... }`). Object schemas reject unknown keys by
+default, numbers must be finite, and oversized strings and tables are
+rejected with clear error paths."><meta data-rh="true" property="og:description" content="Zod-style schema validation for Roblox values.
+
+Every validator returns a frozen schema object with `parse(value, options?)`
+(throwing a `ValidationError` with structured `issues`) and
+`safeParse(value, options?)` (returning `{ success = true, data = ... }` or
+`{ success = false, error = ... }`). Object schemas reject unknown keys by
+default, numbers must be finite, and oversized strings and tables are
+rejected with clear error paths."><link data-rh="true" rel="canonical" href="https://fsjvdasw.github.io/RoCha/api/Schema"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/RoCha/api/Schema" hreflang="en"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/RoCha/api/Schema" hreflang="x-default"><link rel="stylesheet" href="/RoCha/assets/css/styles.e8e96400.css">
+<script src="/RoCha/assets/js/runtime~main.145849b1.js" defer="defer"></script>
+<script src="/RoCha/assets/js/main.d654d555.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/RoCha/"><b class="navbar__title text--truncate">RoCha</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/RoCha/api/">API</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/fsjvdasw/RoCha" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search"><span aria-label="expand searchbar" role="button" class="search-icon" tabindex="0"></span><input id="search_input_react" type="search" placeholder="Loading..." aria-label="Search" class="navbar__search-input search-bar" disabled=""></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0 docPageContainer_wNNk"><div class="docPage_Dpn1"><div class="docSidebarContainer_o_re"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Aes256Gcm"><span title="​Aes256​Gcm" class="linkLabel_WmDU">​Aes256​Gcm</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Base64"><span title="​Base64" class="linkLabel_WmDU">​Base64</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/ChaCha20Poly1305"><span title="​Cha​Cha20​Poly1305" class="linkLabel_WmDU">​Cha​Cha20​Poly1305</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Crypto"><span title="​Crypto" class="linkLabel_WmDU">​Crypto</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Detection"><span title="​Detection" class="linkLabel_WmDU">​Detection</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Ed25519"><span title="​Ed25519" class="linkLabel_WmDU">​Ed25519</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Guard"><span title="​Guard" class="linkLabel_WmDU">​Guard</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Hkdf"><span title="​Hkdf" class="linkLabel_WmDU">​Hkdf</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Random"><span title="​Random" class="linkLabel_WmDU">​Random</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/RoCha"><span title="​Ro​Cha" class="linkLabel_WmDU">​Ro​Cha</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Sanitize"><span title="​Sanitize" class="linkLabel_WmDU">​Sanitize</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" href="/RoCha/api/Schema"><span title="​Schema" class="linkLabel_WmDU">​Schema</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Sha256"><span title="​Sha256" class="linkLabel_WmDU">​Sha256</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/X25519"><span title="​X25519" class="linkLabel_WmDU">​X25519</span></a></li></ul></nav></div></div><main class="docMainContainer_HJE1"><div class="container padding-vert--lg"><div class="row"><div class="col docItemCol_MU3C"><div class="docItemContainer_Wv98"><article><div class="member_J0w1 markdown"><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_oUs_"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><header><h1 class="docTitle_mZRt" style="text-decoration:none"><span style="display:inline-block">Schema</span></h1><div class="luaClassTags_EipM"></div><div>
+<p>Zod-style schema validation for Roblox values.</p>
+<p>
+  Every validator returns a frozen schema object with <code>parse(value, options?)</code>
+  (throwing a <code>ValidationError</code> with structured <code>issues</code>) and
+  <code>safeParse(value, options?)</code> (returning <code>{ success = true, data = ... }</code> or
+  <code>{ success = false, error = ... }</code>). Object schemas reject unknown keys by
+  default, numbers must be finite, and oversized strings and tables are
+  rejected with clear error paths.
+</p>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="properties">Properties<a href="#properties" class="hash-link" aria-label="Direct link to Properties" title="Direct link to Properties" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="limits"><code style="text-decoration:none">limits</code><a href="#limits" class="hash-link" aria-label="Direct link to limits" title="Direct link to limits" translate="no">​</a></h3><span class="badge_Ba2I" style="color:#e74c3c"><span class="badgeTooltip_cWXP">This item is read only and cannot be modified.</span><span class="badgeToolTipTail_H9D_"><svg xmlns="http://www.w3.org/2000/svg" height="300px" width="300px" fill="#e74c3c" x="0px" y="0px" viewBox="0 0 96 96"><path d="M70.354,15.662h-7.496H25.566c-3.282,0-5.19-0.776-5.728-1.169v-1.456c0.538-0.393,2.445-1.168,5.728-1.168h46.479V8H25.566  c-4.776,0-9.594,1.468-9.594,4.747v61.458C15.972,86.645,20.328,88,37.495,88h42.535V15.662H70.354z"></path></svg> <!-- -->Read Only</span></span><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L115"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.<!-- -->limits<!-- -->:<!-- --> </code> <code class="purple_ieR2">{</code><div class="inset_uKQm"><code>maxStringLength<!-- -->: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>maxTableEntries<!-- -->: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>maxDepth<!-- -->: </code><code class="blue_P4bS">number</code></div><code class="purple_ieR2">}</code></div><div>
+<p>
+  Default parser limits. All three can be overridden per call through
+  <code>parse(value, options)</code> or <code>safeParse(value, options)</code>.
+</p>
+</div><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="string"><code style="text-decoration:none">string</code><a href="#string" class="hash-link" aria-label="Direct link to string" title="Direct link to string" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L285"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">string</code><code>(</code><div class="inset_uKQm"><div><code>options<!-- -->: </code><code class="blue_P4bS">StringOptions?</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>min</code>, <code>max</code>, and <code>length</code> bounds.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">string</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a string, optionally bounded by length.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> name <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">string</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> max <span class="token operator">=</span> <span class="token number">32</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> result <span class="token operator">=</span> name<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token string">"Ada"</span><span class="token punctuation">)</span>
+<span class="token comment">-- result.success == true, result.data == "Ada"</span>
+<span class="token keyword">local</span> bad <span class="token operator">=</span> name<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token string">""</span><span class="token punctuation">)</span>
+<span class="token comment">-- bad.success == false, bad.error.issues[1].code == "too_small"</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="number"><code style="text-decoration:none">number</code><a href="#number" class="hash-link" aria-label="Direct link to number" title="Direct link to number" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L338"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">number</code><code>(</code><div class="inset_uKQm"><div><code>options<!-- -->: </code><code class="blue_P4bS">NumberOptions?</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>min</code>, <code>max</code>, and <code>integer</code>.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">number</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a finite number. NaN and both infinities are always rejected.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> age <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> max <span class="token operator">=</span> <span class="token number">150</span><span class="token punctuation">,</span> integer <span class="token operator">=</span> <span class="token keyword">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+age<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token number">36</span><span class="token punctuation">)</span> <span class="token comment">-- 36</span>
+<span class="token keyword">local</span> result <span class="token operator">=</span> age<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token number">1.5</span><span class="token punctuation">)</span>
+<span class="token comment">-- result.success == false, result.error.issues[1].code == "invalid_type"</span>
+<span class="token function">print</span><span class="token punctuation">(</span>age<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token number">0</span> <span class="token operator">/</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="boolean"><code style="text-decoration:none">boolean</code><a href="#boolean" class="hash-link" aria-label="Direct link to boolean" title="Direct link to boolean" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L393"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">boolean</code><code>(</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">boolean</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a boolean.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> flag <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">boolean</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+flag<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token keyword">true</span><span class="token punctuation">)</span> <span class="token comment">-- true</span>
+<span class="token function">print</span><span class="token punctuation">(</span>flag<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token string">"true"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="literal"><code style="text-decoration:none">literal</code><a href="#literal" class="hash-link" aria-label="Direct link to literal" title="Direct link to literal" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L415"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">literal</code><code>(</code><div class="inset_uKQm"><div><code>expected<!-- -->: </code><code class="blue_P4bS">string</code><code class="op_lSLc"> | </code><code class="blue_P4bS">number</code><code class="op_lSLc"> | </code><code class="blue_P4bS">boolean</code><span class="inlineDescription_G7Er">-- <span>
+<p>The only accepted value. Must be finite.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">any</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts one exact primitive value.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> version <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">literal</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span>
+version<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token comment">-- 1</span>
+<span class="token function">print</span><span class="token punctuation">(</span>version<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="enum"><code style="text-decoration:none">enum</code><a href="#enum" class="hash-link" aria-label="Direct link to enum" title="Direct link to enum" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L446"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">enum</code><code>(</code><div class="inset_uKQm"><div><code>values<!-- -->: </code><code class="purple_ieR2">{</code><code class="blue_P4bS">any</code><code class="purple_ieR2">}</code><span class="inlineDescription_G7Er">-- <span>
+<p>Allowed string, boolean, or finite number values.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">any</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts one of a non-empty list of primitive values.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> role <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">enum</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token string">"admin"</span><span class="token punctuation">,</span> <span class="token string">"moderator"</span><span class="token punctuation">,</span> <span class="token string">"player"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+role<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token string">"player"</span><span class="token punctuation">)</span> <span class="token comment">-- "player"</span>
+<span class="token function">print</span><span class="token punctuation">(</span>role<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token string">"owner"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="array"><code style="text-decoration:none">array</code><a href="#array" class="hash-link" aria-label="Direct link to array" title="Direct link to array" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L498"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">array</code><code>(</code><div class="inset_uKQm"><div><code>item<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Schema for each element.</p>
+</span></span></div><div><code>options<!-- -->: </code><code class="blue_P4bS">ArrayOptions?</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>min</code> and <code>max</code> element counts.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="purple_ieR2">{</code><code class="blue_P4bS">T</code><code class="purple_ieR2">}</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a dense array whose elements match <code>item</code>.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> scores <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">array</span><span class="token punctuation">(</span>Schema<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">0</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> max <span class="token operator">=</span> <span class="token number">10</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+scores<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">8</span> <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token comment">-- { 3, 5, 8 }</span>
+<span class="token keyword">local</span> result <span class="token operator">=</span> scores<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token string">"five"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token comment">-- result.success == false, result.error.issues[1].path == { 2 }</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="object"><code style="text-decoration:none">object</code><a href="#object" class="hash-link" aria-label="Direct link to object" title="Direct link to object" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L595"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">object</code><code>(</code><div class="inset_uKQm"><div><code>shape<!-- -->: </code><code class="blue_P4bS">Shape</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Map of key names to schemas.</p>
+</span></span></div><div><code>options<!-- -->: </code><code class="blue_P4bS">ObjectOptions?</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>unknownKeys</code> is <code>"reject"</code> (default) or <code>"strip"</code>.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">}</code><code class="op_lSLc">&gt;</code></div><div>
+<p>
+  Accepts a table with string keys matching <code>shape</code>. Unknown keys fail by
+  default; use <code>object(shape, { unknownKeys = "strip" })</code> to drop them instead.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> user <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">object</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+	name <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">string</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> max <span class="token operator">=</span> <span class="token number">32</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+	age <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">optional</span><span class="token punctuation">(</span>Schema<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> integer <span class="token operator">=</span> <span class="token keyword">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> result <span class="token operator">=</span> user<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token punctuation">{</span> name <span class="token operator">=</span> <span class="token string">"Ada"</span><span class="token punctuation">,</span> age <span class="token operator">=</span> <span class="token number">36</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token comment">-- result.success == true</span>
+<span class="token keyword">local</span> strict <span class="token operator">=</span> user<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token punctuation">{</span> name <span class="token operator">=</span> <span class="token string">"Ada"</span><span class="token punctuation">,</span> extra <span class="token operator">=</span> <span class="token keyword">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token comment">-- strict.success == false, strict.error.issues[1].code == "unrecognized_key"</span>
+
+<span class="token keyword">local</span> lenient <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">object</span><span class="token punctuation">(</span><span class="token punctuation">{</span> name <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">string</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> unknownKeys <span class="token operator">=</span> <span class="token string">"strip"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+lenient<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token punctuation">{</span> name <span class="token operator">=</span> <span class="token string">"Ada"</span><span class="token punctuation">,</span> extra <span class="token operator">=</span> <span class="token keyword">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token comment">-- { name = "Ada" }</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="map"><code style="text-decoration:none">map</code><a href="#map" class="hash-link" aria-label="Direct link to map" title="Direct link to map" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L700"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">map</code><code>(</code><div class="inset_uKQm"><div><code>keySchema<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">K</code><code class="op_lSLc">&gt;</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Schema for each key.</p>
+</span></span></div><div><code>valueSchema<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">V</code><code class="op_lSLc">&gt;</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Schema for each value.</p>
+</span></span></div><div><code>options<!-- -->: </code><code class="blue_P4bS">MapOptions?</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>min</code> and <code>max</code> entry counts.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">any</code><code>]</code></span><code>: </code><code class="blue_P4bS">V</code><code class="purple_ieR2">}</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a table whose keys and values match the given schemas.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> inventory <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>
+	Schema<span class="token punctuation">.</span><span class="token function">string</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">1</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+	Schema<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> integer <span class="token operator">=</span> <span class="token keyword">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span>
+inventory<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token punctuation">{</span> wood <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">,</span> stone <span class="token operator">=</span> <span class="token number">10</span> <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token comment">-- { wood = 4, stone = 10 }</span>
+<span class="token keyword">local</span> result <span class="token operator">=</span> inventory<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token punctuation">{</span> wood <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token comment">-- result.success == false, result.error.issues[1].path == { "wood" }</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="union"><code style="text-decoration:none">union</code><a href="#union" class="hash-link" aria-label="Direct link to union" title="Direct link to union" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L792"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">union</code><code>(</code><div class="inset_uKQm"><div><code>schemas<!-- -->: </code><code class="purple_ieR2">{</code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">any</code><code class="op_lSLc">&gt;</code><code class="purple_ieR2">}</code><span class="inlineDescription_G7Er">-- <span>
+<p>Non-empty list of alternatives.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">any</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a value that matches at least one schema in the list.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> id <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">union</span><span class="token punctuation">(</span><span class="token punctuation">{</span> Schema<span class="token punctuation">.</span><span class="token function">string</span><span class="token punctuation">(</span><span class="token punctuation">{</span> min <span class="token operator">=</span> <span class="token number">1</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span> Schema<span class="token punctuation">.</span><span class="token function">number</span><span class="token punctuation">(</span><span class="token punctuation">{</span> integer <span class="token operator">=</span> <span class="token keyword">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+id<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token string">"abc"</span><span class="token punctuation">)</span> <span class="token comment">-- "abc"</span>
+id<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span> <span class="token comment">-- 42</span>
+<span class="token keyword">local</span> result <span class="token operator">=</span> id<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token keyword">false</span><span class="token punctuation">)</span>
+<span class="token comment">-- result.success == false, result.error.issues[1].code == "invalid_union"</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="optional"><code style="text-decoration:none">optional</code><a href="#optional" class="hash-link" aria-label="Direct link to optional" title="Direct link to optional" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L851"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">optional</code><code>(</code><div class="inset_uKQm"><div><code>schema<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T</code><code class="op_lSLc">&gt;</code><span class="inlineDescription_G7Er">-- <span>
+<p>Schema to wrap.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">T?</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Allows <code>nil</code> in addition to the wrapped schema. Useful for optional object keys.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> nickname <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">optional</span><span class="token punctuation">(</span>Schema<span class="token punctuation">.</span><span class="token function">string</span><span class="token punctuation">(</span><span class="token punctuation">{</span> max <span class="token operator">=</span> <span class="token number">20</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+nickname<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token keyword">nil</span><span class="token punctuation">)</span> <span class="token comment">-- nil</span>
+nickname<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span><span class="token string">"Ace"</span><span class="token punctuation">)</span> <span class="token comment">-- "Ace"</span>
+<span class="token function">print</span><span class="token punctuation">(</span>nickname<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Vector3"><code style="text-decoration:none">Vector3</code><a href="#Vector3" class="hash-link" aria-label="Direct link to Vector3" title="Direct link to Vector3" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L881"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">Vector3</code><code>(</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">any</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a Roblox <code>Vector3</code> whose components are finite. Must be used in Roblox.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> position <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">Vector3</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+position<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>Vector3<span class="token punctuation">.</span><span class="token function">new</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- Vector3.new(1, 2, 3)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>position<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token string">"not a vector"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="CFrame"><code style="text-decoration:none">CFrame</code><a href="#CFrame" class="hash-link" aria-label="Direct link to CFrame" title="Direct link to CFrame" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L905"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">CFrame</code><code>(</code><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">any</code><code class="op_lSLc">&gt;</code></div><div>
+<p>Accepts a Roblox <code>CFrame</code> whose components are finite. Must be used in Roblox.</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> frame <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">CFrame</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+frame<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>CFrame<span class="token punctuation">.</span><span class="token function">new</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- CFrame.new(1, 2, 3)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>frame<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span>Vector3<span class="token punctuation">.</span><span class="token function">new</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Instance"><code style="text-decoration:none">Instance</code><a href="#Instance" class="hash-link" aria-label="Direct link to Instance" title="Direct link to Instance" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/Schema.luau#L941"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Schema<!-- -->.</code><code class="green_DgR4">Instance</code><code>(</code><div class="inset_uKQm"><div><code>className<!-- -->: </code><code class="blue_P4bS">string?</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Class name to check, e.g. <code>"Part"</code> or <code>"BasePart"</code>.</p>
+</span></span></div><div><code>options<!-- -->: </code><code class="blue_P4bS">InstanceOptions?</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>exact</code> (default <code>false</code>).</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/RoCha/api/Schema">Schema</a></code><code class="op_lSLc">&lt;</code><code class="blue_P4bS">any</code><code class="op_lSLc">&gt;</code></div><div>
+<p>
+  Accepts a Roblox <code>Instance</code>, optionally restricted by class name. By default
+  subclasses pass via <code>IsA</code>; set <code>exact = true</code> to require an exact <code>ClassName</code>.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> partSchema <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">Instance</span><span class="token punctuation">(</span><span class="token string">"BasePart"</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> part <span class="token operator">=</span> Instance<span class="token punctuation">.</span><span class="token function">new</span><span class="token punctuation">(</span><span class="token string">"Part"</span><span class="token punctuation">)</span>
+partSchema<span class="token punctuation">.</span><span class="token function">parse</span><span class="token punctuation">(</span>part<span class="token punctuation">)</span> <span class="token comment">-- the Part instance</span>
+<span class="token function">print</span><span class="token punctuation">(</span>partSchema<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span><span class="token string">"Part"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- false</span>
+
+<span class="token keyword">local</span> exact <span class="token operator">=</span> Schema<span class="token punctuation">.</span><span class="token function">Instance</span><span class="token punctuation">(</span><span class="token string">"Part"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> exact <span class="token operator">=</span> <span class="token keyword">true</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>exact<span class="token punctuation">.</span><span class="token function">safeParse</span><span class="token punctuation">(</span>part<span class="token punctuation">)</span><span class="token punctuation">.</span>success<span class="token punctuation">)</span> <span class="token comment">-- true</span>
+</code></pre>
+</div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
+    &quot;functions&quot;: [
+        {
+            &quot;name&quot;: &quot;string&quot;,
+            &quot;desc&quot;: &quot;Accepts a string, optionally bounded by length.\n\n```lua\nlocal name = Schema.string({ min = 1, max = 32 })\nlocal result = name.safeParse(\&quot;Ada\&quot;)\n-- result.success == true, result.data == \&quot;Ada\&quot;\nlocal bad = name.safeParse(\&quot;\&quot;)\n-- bad.success == false, bad.error.issues[1].code == \&quot;too_small\&quot;\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;`min`, `max`, and `length` bounds.&quot;,
+                    &quot;lua_type&quot;: &quot;StringOptions?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;string&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 285,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;number&quot;,
+            &quot;desc&quot;: &quot;Accepts a finite number. NaN and both infinities are always rejected.\n\n```lua\nlocal age = Schema.number({ min = 0, max = 150, integer = true })\nage.parse(36) -- 36\nlocal result = age.safeParse(1.5)\n-- result.success == false, result.error.issues[1].code == \&quot;invalid_type\&quot;\nprint(age.safeParse(0 / 0).success) -- false\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;`min`, `max`, and `integer`.&quot;,
+                    &quot;lua_type&quot;: &quot;NumberOptions?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;number&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 338,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;boolean&quot;,
+            &quot;desc&quot;: &quot;Accepts a boolean.\n\n```lua\nlocal flag = Schema.boolean()\nflag.parse(true) -- true\nprint(flag.safeParse(\&quot;true\&quot;).success) -- false\n```&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;boolean&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 393,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;literal&quot;,
+            &quot;desc&quot;: &quot;Accepts one exact primitive value.\n\n```lua\nlocal version = Schema.literal(1)\nversion.parse(1) -- 1\nprint(version.safeParse(2).success) -- false\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;expected&quot;,
+                    &quot;desc&quot;: &quot;The only accepted value. Must be finite.&quot;,
+                    &quot;lua_type&quot;: &quot;string | number | boolean&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;any&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 415,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;enum&quot;,
+            &quot;desc&quot;: &quot;Accepts one of a non-empty list of primitive values.\n\n```lua\nlocal role = Schema.enum({ \&quot;admin\&quot;, \&quot;moderator\&quot;, \&quot;player\&quot; })\nrole.parse(\&quot;player\&quot;) -- \&quot;player\&quot;\nprint(role.safeParse(\&quot;owner\&quot;).success) -- false\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;values&quot;,
+                    &quot;desc&quot;: &quot;Allowed string, boolean, or finite number values.&quot;,
+                    &quot;lua_type&quot;: &quot;{ any }&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;any&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 446,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;array&quot;,
+            &quot;desc&quot;: &quot;Accepts a dense array whose elements match `item`.\n\n```lua\nlocal scores = Schema.array(Schema.number({ min = 0 }), { min = 1, max = 10 })\nscores.parse({ 3, 5, 8 }) -- { 3, 5, 8 }\nlocal result = scores.safeParse({ 3, \&quot;five\&quot; })\n-- result.success == false, result.error.issues[1].path == { 2 }\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;item&quot;,
+                    &quot;desc&quot;: &quot;Schema for each element.&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;T&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;`min` and `max` element counts.&quot;,
+                    &quot;lua_type&quot;: &quot;ArrayOptions?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;{ T }&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 498,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;object&quot;,
+            &quot;desc&quot;: &quot;Accepts a table with string keys matching `shape`. Unknown keys fail by\ndefault; use `object(shape, { unknownKeys = \&quot;strip\&quot; })` to drop them instead.\n\n```lua\nlocal user = Schema.object({\n\tname = Schema.string({ min = 1, max = 32 }),\n\tage = Schema.optional(Schema.number({ min = 0, integer = true })),\n})\nlocal result = user.safeParse({ name = \&quot;Ada\&quot;, age = 36 })\n-- result.success == true\nlocal strict = user.safeParse({ name = \&quot;Ada\&quot;, extra = true })\n-- strict.success == false, strict.error.issues[1].code == \&quot;unrecognized_key\&quot;\n\nlocal lenient = Schema.object({ name = Schema.string() }, { unknownKeys = \&quot;strip\&quot; })\nlenient.parse({ name = \&quot;Ada\&quot;, extra = true }) -- { name = \&quot;Ada\&quot; }\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;shape&quot;,
+                    &quot;desc&quot;: &quot;Map of key names to schemas.&quot;,
+                    &quot;lua_type&quot;: &quot;Shape&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;`unknownKeys` is `\&quot;reject\&quot;` (default) or `\&quot;strip\&quot;`.&quot;,
+                    &quot;lua_type&quot;: &quot;ObjectOptions?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;{ [string]: any }&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 595,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;map&quot;,
+            &quot;desc&quot;: &quot;Accepts a table whose keys and values match the given schemas.\n\n```lua\nlocal inventory = Schema.map(\n\tSchema.string({ min = 1 }),\n\tSchema.number({ min = 0, integer = true })\n)\ninventory.parse({ wood = 4, stone = 10 }) -- { wood = 4, stone = 10 }\nlocal result = inventory.safeParse({ wood = -1 })\n-- result.success == false, result.error.issues[1].path == { \&quot;wood\&quot; }\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;keySchema&quot;,
+                    &quot;desc&quot;: &quot;Schema for each key.&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;K&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;valueSchema&quot;,
+                    &quot;desc&quot;: &quot;Schema for each value.&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;V&gt;&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;`min` and `max` entry counts.&quot;,
+                    &quot;lua_type&quot;: &quot;MapOptions?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;{ [any]: V }&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 700,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;union&quot;,
+            &quot;desc&quot;: &quot;Accepts a value that matches at least one schema in the list.\n\n```lua\nlocal id = Schema.union({ Schema.string({ min = 1 }), Schema.number({ integer = true }) })\nid.parse(\&quot;abc\&quot;) -- \&quot;abc\&quot;\nid.parse(42) -- 42\nlocal result = id.safeParse(false)\n-- result.success == false, result.error.issues[1].code == \&quot;invalid_union\&quot;\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;schemas&quot;,
+                    &quot;desc&quot;: &quot;Non-empty list of alternatives.&quot;,
+                    &quot;lua_type&quot;: &quot;{ Schema&lt;any&gt; }&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;any&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 792,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;optional&quot;,
+            &quot;desc&quot;: &quot;Allows `nil` in addition to the wrapped schema. Useful for optional object keys.\n\n```lua\nlocal nickname = Schema.optional(Schema.string({ max = 20 }))\nnickname.parse(nil) -- nil\nnickname.parse(\&quot;Ace\&quot;) -- \&quot;Ace\&quot;\nprint(nickname.safeParse(5).success) -- false\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;schema&quot;,
+                    &quot;desc&quot;: &quot;Schema to wrap.&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;T&gt;&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;T?&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 851,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Vector3&quot;,
+            &quot;desc&quot;: &quot;Accepts a Roblox `Vector3` whose components are finite. Must be used in Roblox.\n\n```lua\nlocal position = Schema.Vector3()\nposition.parse(Vector3.new(1, 2, 3)) -- Vector3.new(1, 2, 3)\nprint(position.safeParse(\&quot;not a vector\&quot;).success) -- false\n```&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;any&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 881,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;CFrame&quot;,
+            &quot;desc&quot;: &quot;Accepts a Roblox `CFrame` whose components are finite. Must be used in Roblox.\n\n```lua\nlocal frame = Schema.CFrame()\nframe.parse(CFrame.new(1, 2, 3)) -- CFrame.new(1, 2, 3)\nprint(frame.safeParse(Vector3.new(1, 2, 3)).success) -- false\n```&quot;,
+            &quot;params&quot;: [],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;any&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 905,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;Instance&quot;,
+            &quot;desc&quot;: &quot;Accepts a Roblox `Instance`, optionally restricted by class name. By default\nsubclasses pass via `IsA`; set `exact = true` to require an exact `ClassName`.\n\n```lua\nlocal partSchema = Schema.Instance(\&quot;BasePart\&quot;)\nlocal part = Instance.new(\&quot;Part\&quot;)\npartSchema.parse(part) -- the Part instance\nprint(partSchema.safeParse(\&quot;Part\&quot;).success) -- false\n\nlocal exact = Schema.Instance(\&quot;Part\&quot;, { exact = true })\nprint(exact.safeParse(part).success) -- true\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;className&quot;,
+                    &quot;desc&quot;: &quot;Class name to check, e.g. `\&quot;Part\&quot;` or `\&quot;BasePart\&quot;`.&quot;,
+                    &quot;lua_type&quot;: &quot;string?&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;options&quot;,
+                    &quot;desc&quot;: &quot;`exact` (default `false`).&quot;,
+                    &quot;lua_type&quot;: &quot;InstanceOptions?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;Schema&lt;any&gt;&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 941,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        }
+    ],
+    &quot;properties&quot;: [
+        {
+            &quot;name&quot;: &quot;limits&quot;,
+            &quot;desc&quot;: &quot;Default parser limits. All three can be overridden per call through\n`parse(value, options)` or `safeParse(value, options)`.&quot;,
+            &quot;lua_type&quot;: &quot;{ maxStringLength: number, maxTableEntries: number, maxDepth: number }&quot;,
+            &quot;readonly&quot;: true,
+            &quot;source&quot;: {
+                &quot;line&quot;: 115,
+                &quot;path&quot;: &quot;src/Schema.luau&quot;
+            }
+        }
+    ],
+    &quot;types&quot;: [],
+    &quot;name&quot;: &quot;Schema&quot;,
+    &quot;desc&quot;: &quot;Zod-style schema validation for Roblox values.\n\nEvery validator returns a frozen schema object with `parse(value, options?)`\n(throwing a `ValidationError` with structured `issues`) and\n`safeParse(value, options?)` (returning `{ success = true, data = ... }` or\n`{ success = false, error = ... }`). Object schemas reject unknown keys by\ndefault, numbers must be finite, and oversized strings and tables are\nrejected with clear error paths.&quot;,
+    &quot;source&quot;: {
+        &quot;line&quot;: 15,
+        &quot;path&quot;: &quot;src/Schema.luau&quot;
+    }
+}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#properties" class="table-of-contents__link toc-highlight">Properties</a><ul><li><a href="#limits" class="table-of-contents__link toc-highlight">limits</a></li></ul></li><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#array" class="table-of-contents__link toc-highlight">.array</a></li><li><a href="#boolean" class="table-of-contents__link toc-highlight">.boolean</a></li><li><a href="#CFrame" class="table-of-contents__link toc-highlight">.CFrame</a></li><li><a href="#enum" class="table-of-contents__link toc-highlight">.enum</a></li><li><a href="#Instance" class="table-of-contents__link toc-highlight">.Instance</a></li><li><a href="#literal" class="table-of-contents__link toc-highlight">.literal</a></li><li><a href="#map" class="table-of-contents__link toc-highlight">.map</a></li><li><a href="#number" class="table-of-contents__link toc-highlight">.number</a></li><li><a href="#object" class="table-of-contents__link toc-highlight">.object</a></li><li><a href="#optional" class="table-of-contents__link toc-highlight">.optional</a></li><li><a href="#string" class="table-of-contents__link toc-highlight">.string</a></li><li><a href="#union" class="table-of-contents__link toc-highlight">.union</a></li><li><a href="#Vector3" class="table-of-contents__link toc-highlight">.Vector3</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 RoCha contributors. Built with Moonwave and Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

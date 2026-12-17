@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="plugin-moonwave plugin-id-moonwave" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.1">
+<title data-rh="true">Aes256Gcm | RoCha</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://fsjvdasw.github.io/RoCha/api/Aes256Gcm"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="Aes256Gcm | RoCha"><meta data-rh="true" name="description" content="AES-256-GCM AEAD (NIST SP 800-38D) with 256-bit keys and 96-bit nonces.
+
+**Never reuse a nonce with the same key.** Nonce reuse in GCM can reveal
+plaintext XOR relationships, leak the authentication key, and allow forged
+messages. Prefer `sealer`, which assigns sequential nonces from an 8-byte
+prefix, or provide a nonce guaranteed unique for the key.
+
+This implementation has not been independently audited."><meta data-rh="true" property="og:description" content="AES-256-GCM AEAD (NIST SP 800-38D) with 256-bit keys and 96-bit nonces.
+
+**Never reuse a nonce with the same key.** Nonce reuse in GCM can reveal
+plaintext XOR relationships, leak the authentication key, and allow forged
+messages. Prefer `sealer`, which assigns sequential nonces from an 8-byte
+prefix, or provide a nonce guaranteed unique for the key.
+
+This implementation has not been independently audited."><link data-rh="true" rel="canonical" href="https://fsjvdasw.github.io/RoCha/api/Aes256Gcm"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/RoCha/api/Aes256Gcm" hreflang="en"><link data-rh="true" rel="alternate" href="https://fsjvdasw.github.io/RoCha/api/Aes256Gcm" hreflang="x-default"><link rel="stylesheet" href="/RoCha/assets/css/styles.e8e96400.css">
+<script src="/RoCha/assets/js/runtime~main.145849b1.js" defer="defer"></script>
+<script src="/RoCha/assets/js/main.d654d555.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/RoCha/"><b class="navbar__title text--truncate">RoCha</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/RoCha/api/">API</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/fsjvdasw/RoCha" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search"><span aria-label="expand searchbar" role="button" class="search-icon" tabindex="0"></span><input id="search_input_react" type="search" placeholder="Loading..." aria-label="Search" class="navbar__search-input search-bar" disabled=""></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0 docPageContainer_wNNk"><div class="docPage_Dpn1"><div class="docSidebarContainer_o_re"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" href="/RoCha/api/Aes256Gcm"><span title="​Aes256​Gcm" class="linkLabel_WmDU">​Aes256​Gcm</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Base64"><span title="​Base64" class="linkLabel_WmDU">​Base64</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/ChaCha20Poly1305"><span title="​Cha​Cha20​Poly1305" class="linkLabel_WmDU">​Cha​Cha20​Poly1305</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Crypto"><span title="​Crypto" class="linkLabel_WmDU">​Crypto</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Detection"><span title="​Detection" class="linkLabel_WmDU">​Detection</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Ed25519"><span title="​Ed25519" class="linkLabel_WmDU">​Ed25519</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Guard"><span title="​Guard" class="linkLabel_WmDU">​Guard</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Hkdf"><span title="​Hkdf" class="linkLabel_WmDU">​Hkdf</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Random"><span title="​Random" class="linkLabel_WmDU">​Random</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/RoCha"><span title="​Ro​Cha" class="linkLabel_WmDU">​Ro​Cha</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Sanitize"><span title="​Sanitize" class="linkLabel_WmDU">​Sanitize</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Schema"><span title="​Schema" class="linkLabel_WmDU">​Schema</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/Sha256"><span title="​Sha256" class="linkLabel_WmDU">​Sha256</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/RoCha/api/X25519"><span title="​X25519" class="linkLabel_WmDU">​X25519</span></a></li></ul></nav></div></div><main class="docMainContainer_HJE1"><div class="container padding-vert--lg"><div class="row"><div class="col docItemCol_MU3C"><div class="docItemContainer_Wv98"><article><div class="member_J0w1 markdown"><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_oUs_"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><header><h1 class="docTitle_mZRt" style="text-decoration:none"><span style="display:inline-block">Aes256</span><span style="display:inline-block">Gcm</span></h1><div class="luaClassTags_EipM"></div><div>
+<p>AES-256-GCM AEAD (NIST SP 800-38D) with 256-bit keys and 96-bit nonces.</p>
+<p>
+  <strong>Never reuse a nonce with the same key.</strong> Nonce reuse in GCM can reveal
+  plaintext XOR relationships, leak the authentication key, and allow forged
+  messages. Prefer <code>sealer</code>, which assigns sequential nonces from an 8-byte
+  prefix, or provide a nonce guaranteed unique for the key.
+</p>
+<p>This implementation has not been independently audited.</p>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="encrypt"><code style="text-decoration:none">encrypt</code><a href="#encrypt" class="hash-link" aria-label="Direct link to encrypt" title="Direct link to encrypt" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/crypto/Aes256Gcm.luau#L248"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Aes256Gcm<!-- -->.</code><code class="green_DgR4">encrypt</code><code>(</code><div class="inset_uKQm"><div><code>key<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>32-byte key.</p>
+</span></span></div><div><code>nonce<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>12-byte unique nonce.</p>
+</span></span></div><div><code>plaintext<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Data to encrypt.</p>
+</span></span></div><div><code>aad<!-- -->: </code><code class="blue_P4bS">Bytes?</code><span class="inlineDescription_G7Er">-- <span>
+<p>Optional associated data authenticated but not encrypted.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">Encrypted</code><span class="inlineDescription_G7Er">-- <span>
+<p><code>ciphertext</code> and 16-byte <code>tag</code> buffers.</p>
+</span></span></div><div>
+<p>
+  Encrypts and authenticates a plaintext with a caller-provided 12-byte nonce.
+  The nonce must never be reused with the same key.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> RoCha <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span>game<span class="token punctuation">:</span><span class="token function">GetService</span><span class="token punctuation">(</span><span class="token string">"ReplicatedStorage"</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">WaitForChild</span><span class="token punctuation">(</span><span class="token string">"RoCha"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> AEAD <span class="token operator">=</span> RoCha<span class="token punctuation">.</span>Crypto<span class="token punctuation">.</span>Aes256Gcm
+
+<span class="token keyword">local</span> key <span class="token operator">=</span> <span class="token function">getSecretKey</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">-- 32 bytes kept secret</span>
+<span class="token keyword">local</span> nonce <span class="token operator">=</span> <span class="token function">getUniqueNonce</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">-- 12 bytes never reused with `key`</span>
+<span class="token keyword">local</span> sealed <span class="token operator">=</span> AEAD<span class="token punctuation">.</span><span class="token function">encrypt</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> nonce<span class="token punctuation">,</span> <span class="token string">"hello"</span><span class="token punctuation">,</span> <span class="token string">"metadata"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>buffer<span class="token punctuation">.</span><span class="token function">len</span><span class="token punctuation">(</span>sealed<span class="token punctuation">.</span>ciphertext<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- 5</span>
+<span class="token function">print</span><span class="token punctuation">(</span>buffer<span class="token punctuation">.</span><span class="token function">len</span><span class="token punctuation">(</span>sealed<span class="token punctuation">.</span>tag<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- 16</span>
+
+<span class="token keyword">local</span> plaintext <span class="token operator">=</span> AEAD<span class="token punctuation">.</span><span class="token function">decrypt</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> nonce<span class="token punctuation">,</span> sealed<span class="token punctuation">.</span>ciphertext<span class="token punctuation">,</span> sealed<span class="token punctuation">.</span>tag<span class="token punctuation">,</span> <span class="token string">"metadata"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>buffer<span class="token punctuation">.</span><span class="token function">tostring</span><span class="token punctuation">(</span>plaintext<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- "hello"</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="decrypt"><code style="text-decoration:none">decrypt</code><a href="#decrypt" class="hash-link" aria-label="Direct link to decrypt" title="Direct link to decrypt" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/crypto/Aes256Gcm.luau#L290"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Aes256Gcm<!-- -->.</code><code class="green_DgR4">decrypt</code><code>(</code><div class="inset_uKQm"><div><code>key<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>32-byte key.</p>
+</span></span></div><div><code>nonce<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>12-byte nonce used for encryption.</p>
+</span></span></div><div><code>ciphertext<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>Encrypted bytes.</p>
+</span></span></div><div><code>tag<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>16-byte authentication tag.</p>
+</span></span></div><div><code>aad<!-- -->: </code><code class="blue_P4bS">Bytes?</code><span class="inlineDescription_G7Er">-- <span>
+<p>Associated data used during encryption, if any.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">buffer</code><span class="inlineDescription_G7Er">-- <span>
+<p>Decrypted plaintext.</p>
+</span></span></div><div>
+<p>
+  Verifies the 16-byte tag and decrypts a ciphertext. Throws on authentication
+  failure without returning plaintext.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> RoCha <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span>game<span class="token punctuation">:</span><span class="token function">GetService</span><span class="token punctuation">(</span><span class="token string">"ReplicatedStorage"</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">WaitForChild</span><span class="token punctuation">(</span><span class="token string">"RoCha"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> AEAD <span class="token operator">=</span> RoCha<span class="token punctuation">.</span>Crypto<span class="token punctuation">.</span>Aes256Gcm
+
+<span class="token keyword">local</span> key <span class="token operator">=</span> <span class="token function">getSecretKey</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">-- 32-byte key used for encryption</span>
+<span class="token keyword">local</span> nonce <span class="token operator">=</span> <span class="token function">getUniqueNonce</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">-- 12-byte nonce used for encryption</span>
+<span class="token keyword">local</span> sealed <span class="token operator">=</span> AEAD<span class="token punctuation">.</span><span class="token function">encrypt</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> nonce<span class="token punctuation">,</span> <span class="token string">"hello"</span><span class="token punctuation">,</span> <span class="token string">"metadata"</span><span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> plaintext <span class="token operator">=</span> AEAD<span class="token punctuation">.</span><span class="token function">decrypt</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> nonce<span class="token punctuation">,</span> sealed<span class="token punctuation">.</span>ciphertext<span class="token punctuation">,</span> sealed<span class="token punctuation">.</span>tag<span class="token punctuation">,</span> <span class="token string">"metadata"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>buffer<span class="token punctuation">.</span><span class="token function">tostring</span><span class="token punctuation">(</span>plaintext<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- "hello"</span>
+
+<span class="token keyword">local</span> tampered <span class="token operator">=</span> <span class="token function">pcall</span><span class="token punctuation">(</span>AEAD<span class="token punctuation">.</span>decrypt<span class="token punctuation">,</span> key<span class="token punctuation">,</span> nonce<span class="token punctuation">,</span> sealed<span class="token punctuation">.</span>ciphertext<span class="token punctuation">,</span> sealed<span class="token punctuation">.</span>tag<span class="token punctuation">,</span> <span class="token string">"other"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>tampered<span class="token punctuation">)</span> <span class="token comment">-- false: authentication failed</span>
+</code></pre>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sealer"><code style="text-decoration:none">sealer</code><a href="#sealer" class="hash-link" aria-label="Direct link to sealer" title="Direct link to sealer" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/fsjvdasw/RoCha/blob/main/src/crypto/Aes256Gcm.luau#L349"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>Aes256Gcm<!-- -->.</code><code class="green_DgR4">sealer</code><code>(</code><div class="inset_uKQm"><div><code>key<!-- -->: </code><code class="blue_P4bS">Bytes</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+<p>32-byte key.</p>
+</span></span></div><div><code>noncePrefix<!-- -->: </code><code class="blue_P4bS">Bytes</code><span class="inlineDescription_G7Er">-- <span>
+<p>8-byte unique prefix for this key.</p>
+</span></span></div></div><code>) → </code><code class="blue_P4bS">Sealer</code><span class="inlineDescription_G7Er">-- <span>
+<p>Object with <code>seal(plaintext, aad?) -> { nonce, ciphertext, tag }</code>.</p>
+</span></span></div><div>
+<p>
+  Creates a stateful sealer that generates a fresh 12-byte nonce for every
+  message: <code>prefix</code> (8 bytes) followed by a 32-bit big-endian counter starting
+  at 0. The sealer stops after 2^32 messages.
+</p>
+<p>
+  <code>prefix</code> must be unpredictable and unique for this key across all sealers,
+  processes, and restarts; generate it from trusted entropy provided by the
+  caller. Reusing a <code>(key, prefix)</code> pair repeats nonces and breaks GCM.
+  <code>key</code> and <code>prefix</code> are copied when the sealer is created.
+</p>
+<pre class="language-lua"><code class="language-lua"><span class="token keyword">local</span> RoCha <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span>game<span class="token punctuation">:</span><span class="token function">GetService</span><span class="token punctuation">(</span><span class="token string">"ReplicatedStorage"</span><span class="token punctuation">)</span><span class="token punctuation">:</span><span class="token function">WaitForChild</span><span class="token punctuation">(</span><span class="token string">"RoCha"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">local</span> AEAD <span class="token operator">=</span> RoCha<span class="token punctuation">.</span>Crypto<span class="token punctuation">.</span>Aes256Gcm
+
+<span class="token keyword">local</span> key <span class="token operator">=</span> <span class="token function">getSecretKey</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">-- 32 bytes kept secret</span>
+<span class="token keyword">local</span> prefix <span class="token operator">=</span> <span class="token function">getUniquePrefix</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token comment">-- 8 bytes unique per key; never reuse a (key, prefix) pair</span>
+<span class="token keyword">local</span> sealer <span class="token operator">=</span> AEAD<span class="token punctuation">.</span><span class="token function">sealer</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> prefix<span class="token punctuation">)</span>
+
+<span class="token keyword">local</span> first <span class="token operator">=</span> sealer<span class="token punctuation">:</span><span class="token function">seal</span><span class="token punctuation">(</span><span class="token string">"hello"</span><span class="token punctuation">,</span> <span class="token string">"metadata"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>buffer<span class="token punctuation">.</span><span class="token function">len</span><span class="token punctuation">(</span>first<span class="token punctuation">.</span>nonce<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- 12</span>
+<span class="token keyword">local</span> plaintext <span class="token operator">=</span> AEAD<span class="token punctuation">.</span><span class="token function">decrypt</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> first<span class="token punctuation">.</span>nonce<span class="token punctuation">,</span> first<span class="token punctuation">.</span>ciphertext<span class="token punctuation">,</span> first<span class="token punctuation">.</span>tag<span class="token punctuation">,</span> <span class="token string">"metadata"</span><span class="token punctuation">)</span>
+<span class="token function">print</span><span class="token punctuation">(</span>buffer<span class="token punctuation">.</span><span class="token function">tostring</span><span class="token punctuation">(</span>plaintext<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">-- "hello"</span>
+
+<span class="token keyword">local</span> second <span class="token operator">=</span> sealer<span class="token punctuation">:</span><span class="token function">seal</span><span class="token punctuation">(</span><span class="token string">"world"</span><span class="token punctuation">)</span>
+<span class="token comment">-- second.nonce shares the prefix but has a different 4-byte counter</span>
+</code></pre>
+</div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
+    &quot;functions&quot;: [
+        {
+            &quot;name&quot;: &quot;encrypt&quot;,
+            &quot;desc&quot;: &quot;Encrypts and authenticates a plaintext with a caller-provided 12-byte nonce.\nThe nonce must never be reused with the same key.\n\n```lua\nlocal RoCha = require(game:GetService(\&quot;ReplicatedStorage\&quot;):WaitForChild(\&quot;RoCha\&quot;))\nlocal AEAD = RoCha.Crypto.Aes256Gcm\n\nlocal key = getSecretKey() -- 32 bytes kept secret\nlocal nonce = getUniqueNonce() -- 12 bytes never reused with `key`\nlocal sealed = AEAD.encrypt(key, nonce, \&quot;hello\&quot;, \&quot;metadata\&quot;)\nprint(buffer.len(sealed.ciphertext)) -- 5\nprint(buffer.len(sealed.tag)) -- 16\n\nlocal plaintext = AEAD.decrypt(key, nonce, sealed.ciphertext, sealed.tag, \&quot;metadata\&quot;)\nprint(buffer.tostring(plaintext)) -- \&quot;hello\&quot;\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;32-byte key.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;nonce&quot;,
+                    &quot;desc&quot;: &quot;12-byte unique nonce.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;plaintext&quot;,
+                    &quot;desc&quot;: &quot;Data to encrypt.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;aad&quot;,
+                    &quot;desc&quot;: &quot;Optional associated data authenticated but not encrypted.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;`ciphertext` and 16-byte `tag` buffers.&quot;,
+                    &quot;lua_type&quot;: &quot;Encrypted&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 248,
+                &quot;path&quot;: &quot;src/crypto/Aes256Gcm.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;decrypt&quot;,
+            &quot;desc&quot;: &quot;Verifies the 16-byte tag and decrypts a ciphertext. Throws on authentication\nfailure without returning plaintext.\n\n```lua\nlocal RoCha = require(game:GetService(\&quot;ReplicatedStorage\&quot;):WaitForChild(\&quot;RoCha\&quot;))\nlocal AEAD = RoCha.Crypto.Aes256Gcm\n\nlocal key = getSecretKey() -- 32-byte key used for encryption\nlocal nonce = getUniqueNonce() -- 12-byte nonce used for encryption\nlocal sealed = AEAD.encrypt(key, nonce, \&quot;hello\&quot;, \&quot;metadata\&quot;)\n\nlocal plaintext = AEAD.decrypt(key, nonce, sealed.ciphertext, sealed.tag, \&quot;metadata\&quot;)\nprint(buffer.tostring(plaintext)) -- \&quot;hello\&quot;\n\nlocal tampered = pcall(AEAD.decrypt, key, nonce, sealed.ciphertext, sealed.tag, \&quot;other\&quot;)\nprint(tampered) -- false: authentication failed\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;32-byte key.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;nonce&quot;,
+                    &quot;desc&quot;: &quot;12-byte nonce used for encryption.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;ciphertext&quot;,
+                    &quot;desc&quot;: &quot;Encrypted bytes.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;tag&quot;,
+                    &quot;desc&quot;: &quot;16-byte authentication tag.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;aad&quot;,
+                    &quot;desc&quot;: &quot;Associated data used during encryption, if any.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes?&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;Decrypted plaintext.&quot;,
+                    &quot;lua_type&quot;: &quot;buffer&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 290,
+                &quot;path&quot;: &quot;src/crypto/Aes256Gcm.luau&quot;
+            }
+        },
+        {
+            &quot;name&quot;: &quot;sealer&quot;,
+            &quot;desc&quot;: &quot;Creates a stateful sealer that generates a fresh 12-byte nonce for every\nmessage: `prefix` (8 bytes) followed by a 32-bit big-endian counter starting\nat 0. The sealer stops after 2^32 messages.\n\n`prefix` must be unpredictable and unique for this key across all sealers,\nprocesses, and restarts; generate it from trusted entropy provided by the\ncaller. Reusing a `(key, prefix)` pair repeats nonces and breaks GCM.\n`key` and `prefix` are copied when the sealer is created.\n\n```lua\nlocal RoCha = require(game:GetService(\&quot;ReplicatedStorage\&quot;):WaitForChild(\&quot;RoCha\&quot;))\nlocal AEAD = RoCha.Crypto.Aes256Gcm\n\nlocal key = getSecretKey() -- 32 bytes kept secret\nlocal prefix = getUniquePrefix() -- 8 bytes unique per key; never reuse a (key, prefix) pair\nlocal sealer = AEAD.sealer(key, prefix)\n\nlocal first = sealer:seal(\&quot;hello\&quot;, \&quot;metadata\&quot;)\nprint(buffer.len(first.nonce)) -- 12\nlocal plaintext = AEAD.decrypt(key, first.nonce, first.ciphertext, first.tag, \&quot;metadata\&quot;)\nprint(buffer.tostring(plaintext)) -- \&quot;hello\&quot;\n\nlocal second = sealer:seal(\&quot;world\&quot;)\n-- second.nonce shares the prefix but has a different 4-byte counter\n```&quot;,
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;key&quot;,
+                    &quot;desc&quot;: &quot;32-byte key.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                },
+                {
+                    &quot;name&quot;: &quot;noncePrefix&quot;,
+                    &quot;desc&quot;: &quot;8-byte unique prefix for this key.&quot;,
+                    &quot;lua_type&quot;: &quot;Bytes&quot;
+                }
+            ],
+            &quot;returns&quot;: [
+                {
+                    &quot;desc&quot;: &quot;Object with `seal(plaintext, aad?) -&gt; { nonce, ciphertext, tag }`.&quot;,
+                    &quot;lua_type&quot;: &quot;Sealer&quot;
+                }
+            ],
+            &quot;function_type&quot;: &quot;static&quot;,
+            &quot;source&quot;: {
+                &quot;line&quot;: 349,
+                &quot;path&quot;: &quot;src/crypto/Aes256Gcm.luau&quot;
+            }
+        }
+    ],
+    &quot;properties&quot;: [],
+    &quot;types&quot;: [],
+    &quot;name&quot;: &quot;Aes256Gcm&quot;,
+    &quot;desc&quot;: &quot;AES-256-GCM AEAD (NIST SP 800-38D) with 256-bit keys and 96-bit nonces.\n\n**Never reuse a nonce with the same key.** Nonce reuse in GCM can reveal\nplaintext XOR relationships, leak the authentication key, and allow forged\nmessages. Prefer `sealer`, which assigns sequential nonces from an 8-byte\nprefix, or provide a nonce guaranteed unique for the key.\n\nThis implementation has not been independently audited.&quot;,
+    &quot;source&quot;: {
+        &quot;line&quot;: 14,
+        &quot;path&quot;: &quot;src/crypto/Aes256Gcm.luau&quot;
+    }
+}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#decrypt" class="table-of-contents__link toc-highlight">.decrypt</a></li><li><a href="#encrypt" class="table-of-contents__link toc-highlight">.encrypt</a></li><li><a href="#sealer" class="table-of-contents__link toc-highlight">.sealer</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 RoCha contributors. Built with Moonwave and Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
