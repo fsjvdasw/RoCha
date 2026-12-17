@@ -4,6 +4,9 @@
 		"$path": "src/RoCha.luau",
 		"Schema": {
 			"$path": "src/Schema.luau"
+		},
+		"Sanitize": {
+			"$path": "src/Sanitize.luau"
 		}
 	}
 }

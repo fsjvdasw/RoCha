@@ -7,6 +7,7 @@ local Harness = require("./harness")
 local specModules = {
 	"./specs/smoke.spec",
 	"./specs/schema.spec",
+	"./specs/sanitize.spec",
 }
 
 for _, spec in specModules do

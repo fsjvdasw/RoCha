@@ -29,6 +29,7 @@ local function load(name: string): any
 end
 
 local Schema = load("Schema")
+local Sanitize = load("Sanitize")
 
 --[=[
 	Semantic version of the installed RoCha package.
@@ -45,6 +46,14 @@ RoCha.VERSION = "0.1.0"
 	@readonly
 ]=]
 RoCha.Schema = Schema
+
+--[=[
+	Value normalization helpers for untrusted input.
+	@prop Sanitize Sanitize
+	@within RoCha
+	@readonly
+]=]
+RoCha.Sanitize = Sanitize
 
 table.freeze(RoCha)
 

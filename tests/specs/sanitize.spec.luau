@@ -1,0 +1,132 @@
+--!strict
+local Harness = require("../harness")
+local Sanitize = require("../../src/Sanitize")
+
+local describe = Harness.describe
+local it = Harness.it
+local expect = Harness.expect
+
+describe("Sanitize.trim", function()
+	it("trims ASCII whitespace at both ends", function()
+		expect(Sanitize.trim(" \t\n hello \r\v\f ")).toBe("hello")
+		expect(Sanitize.trim("hello")).toBe("hello")
+		expect(Sanitize.trim(" \t\n")).toBe("")
+		expect(Sanitize.trim("")).toBe("")
+	end)
+
+	it("preserves inner and non-ASCII whitespace", function()
+		expect(Sanitize.trim("  a b  ")).toBe("a b")
+		local nbsp = "\u{00A0}x\u{00A0}"
+		expect(Sanitize.trim(nbsp)).toBe(nbsp)
+	end)
+end)
+
+describe("Sanitize.removeControlCharacters", function()
+	it("removes C0 and DEL controls", function()
+		expect(Sanitize.removeControlCharacters("a\0b\1c\9d\127e")).toBe("abcde")
+	end)
+
+	it("removes multi-byte C1 controls including U+0085", function()
+		expect(Sanitize.removeControlCharacters("before\u{0085}after")).toBe("beforeafter")
+		expect(Sanitize.removeControlCharacters("\u{0080}\u{009F}ok")).toBe("ok")
+	end)
+
+	it("preserves printable Unicode and Cc-adjacent characters", function()
+		local text = "héllo 世界 😀 \u{00A0} \u{2028}"
+		expect(Sanitize.removeControlCharacters(text)).toBe(text)
+	end)
+
+	it("drops malformed UTF-8 bytes and keeps valid neighbors", function()
+		local malformed = "ok\255\192\175\237\160\128still\244\144\128\128good"
+		expect(Sanitize.removeControlCharacters(malformed)).toBe("okstillgood")
+		expect(utf8.len(Sanitize.removeControlCharacters(malformed))).notToBe(nil)
+	end)
+
+	it("does not touch embedded tabs inside without removal rule elsewhere", function()
+		expect(Sanitize.removeControlCharacters("a\tb\nc")).toBe("abc")
+	end)
+end)
+
+describe("Sanitize.limitLength", function()
+	it("limits by Unicode code points without splitting characters", function()
+		expect(Sanitize.limitLength("abcde", 3)).toBe("abc")
+		expect(Sanitize.limitLength("abc", 3)).toBe("abc")
+		expect(Sanitize.limitLength("abc", 10)).toBe("abc")
+		expect(Sanitize.limitLength("héllo", 2)).toBe("hé")
+		expect(Sanitize.limitLength("😀😀😀", 2)).toBe("😀😀")
+		expect(Sanitize.limitLength("anything", 0)).toBe("")
+	end)
+
+	it("rejects invalid limits and invalid UTF-8", function()
+		expect(function()
+			Sanitize.limitLength("abc", -1)
+		end).toThrow("non-negative integer")
+		expect(function()
+			Sanitize.limitLength("abc", 1.5)
+		end).toThrow("non-negative integer")
+		expect(function()
+			Sanitize.limitLength("abc", 0 / 0)
+		end).toThrow("non-negative integer")
+		expect(function()
+			Sanitize.limitLength("a\255b", 2)
+		end).toThrow("valid UTF-8")
+	end)
+end)
+
+describe("Sanitize.clampNumber", function()
+	it("clamps finite and infinite values into range", function()
+		expect(Sanitize.clampNumber(5, 0, 10)).toBe(5)
+		expect(Sanitize.clampNumber(-3, 0, 10)).toBe(0)
+		expect(Sanitize.clampNumber(50, 0, 10)).toBe(10)
+		expect(Sanitize.clampNumber(math.huge, 0, 10)).toBe(10)
+		expect(Sanitize.clampNumber(-math.huge, 0, 10)).toBe(0)
+		expect(Sanitize.clampNumber(0, 0, 0)).toBe(0)
+	end)
+
+	it("rejects NaN and invalid bounds", function()
+		expect(function()
+			Sanitize.clampNumber(0 / 0, 0, 1)
+		end).toThrow("NaN")
+		expect(function()
+			Sanitize.clampNumber(2, 5, 1)
+		end).toThrow("greater than max")
+		expect(function()
+			Sanitize.clampNumber(2, math.huge, 5)
+		end).toThrow("finite")
+		expect(function()
+			Sanitize.clampNumber(2, 0, 0 / 0)
+		end).toThrow("finite")
+	end)
+end)
+
+describe("Sanitize.text", function()
+	it("runs trim, control removal, and length limiting in order", function()
+		local raw = " \t\u{0000}hello\u{0085} world\u{0007}  "
+		expect(Sanitize.text(raw)).toBe("hello world")
+		expect(Sanitize.text(raw, { maxLength = 5 })).toBe("hello")
+		expect(Sanitize.text(raw, { trim = false, maxLength = 5 })).toBe(" hell")
+	end)
+
+	it("defaults to at most 256 code points", function()
+		local long = string.rep("é", 300)
+		expect(utf8.len(Sanitize.text(long))).toBe(256)
+	end)
+
+	it("can disable trimming and control removal", function()
+		expect(Sanitize.text(" x ", { trim = false })).toBe(" x ")
+		expect(Sanitize.text("a\u{0001}b", { removeControls = false })).toBe("a\u{0001}b")
+	end)
+
+	it("still handles invalid UTF-8 when control removal is disabled", function()
+		expect(Sanitize.text("a\255b", { removeControls = false })).toBe("ab")
+	end)
+
+	it("validates options and types", function()
+		expect(function()
+			Sanitize.text("x", { maxLength = -1 })
+		end).toThrow("non-negative integer")
+		expect(function()
+			Sanitize.text(42 :: any)
+		end).toThrow("string")
+	end)
+end)
