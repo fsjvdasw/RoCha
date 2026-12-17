@@ -30,6 +30,7 @@ end
 
 local Schema = load("Schema")
 local Sanitize = load("Sanitize")
+local Guard = load("Guard")
 
 --[=[
 	Semantic version of the installed RoCha package.
@@ -54,6 +55,14 @@ RoCha.Schema = Schema
 	@readonly
 ]=]
 RoCha.Sanitize = Sanitize
+
+--[=[
+	Server-side remote guarding helpers.
+	@prop Guard Guard
+	@within RoCha
+	@readonly
+]=]
+RoCha.Guard = Guard
 
 table.freeze(RoCha)
 

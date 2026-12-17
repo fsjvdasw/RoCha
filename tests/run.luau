@@ -8,6 +8,7 @@ local specModules = {
 	"./specs/smoke.spec",
 	"./specs/schema.spec",
 	"./specs/sanitize.spec",
+	"./specs/guard.spec",
 }
 
 for _, spec in specModules do

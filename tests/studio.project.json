@@ -11,6 +11,9 @@
 				},
 				"Sanitize": {
 					"$path": "../src/Sanitize.luau"
+				},
+				"Guard": {
+					"$path": "../src/Guard.luau"
 				}
 			},
 			"RoChaTests": {
