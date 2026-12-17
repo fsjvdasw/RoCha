@@ -10,5 +10,33 @@ url = "https://fsjvdasw.github.io"
 baseUrl = "/RoCha/"
 tagline = "A free, open-source security toolkit for Roblox"
 
+[home]
+enabled = true
+includeReadme = true
+
+[[home.features]]
+title = "Schema"
+description = "Zod-style validation for Roblox values with structured issues, clear error paths, finite-number checks, and bounded inputs."
+
+[[home.features]]
+title = "Sanitize"
+description = "Normalize untrusted input: trim whitespace, strip control characters and invalid UTF-8, limit code-point length, and clamp numbers."
+
+[[home.features]]
+title = "Guard"
+description = "Wrap server-side RemoteEvent and RemoteFunction callbacks with positional schemas, per-player rate limits, permissions, and violation reports."
+
+[[home.features]]
+title = "Detection"
+description = "Optional, best-effort client-side tripwires that report through a callback and never kick or ban."
+
+[[home.features]]
+title = "Crypto"
+description = "ChaCha20-Poly1305, AES-256-GCM, SHA-256, HKDF, Ed25519, X25519, and strict Base64 built on buffer and bit32."
+
+[[home.features]]
+title = "Open source"
+description = "Free under the MIT license, written in strict Luau, published on Wally, and dependency-free."
+
 [footer]
 copyright = "Copyright © 2026 RoCha contributors. Built with Moonwave and Docusaurus."

@@ -1,3 +1,4 @@
+<!--moonwave-hide-after-this-line-->
 # RoCha
 
 [![CI](https://github.com/fsjvdasw/RoCha/actions/workflows/ci.yml/badge.svg)](https://github.com/fsjvdasw/RoCha/actions/workflows/ci.yml)
@@ -14,6 +15,7 @@ RoCha is **not** an anti-cheat. It provides primitives that game developers comp
 
 Full API documentation is generated with Moonwave: **https://fsjvdasw.github.io/RoCha/**
 
+<!--moonwave-hide-before-this-line-->
 ## Installation
 
 RoCha is published on [Wally](https://wally.run/) as `fsjvdasw/rocha`. Add it to your `wally.toml`:
