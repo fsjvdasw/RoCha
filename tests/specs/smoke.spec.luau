@@ -1,6 +1,6 @@
 --!strict
 local Harness = require("../harness")
-local RoCha = require("../../src")
+local RoCha = require("../../src/RoCha")
 
 Harness.describe("RoCha package", function()
 	Harness.it("exports a semantic version string", function()

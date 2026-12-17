@@ -15,6 +15,21 @@
 ]=]
 local RoCha = {}
 
+-- Resolve modules as Roblox Instances in Studio and as relative paths under Lune.
+local function load(name: string): any
+	local scriptRef: any = script
+	if scriptRef ~= nil then
+		local target = scriptRef:FindFirstChild(name) or scriptRef.Parent:FindFirstChild(name)
+		if target == nil then
+			error(`Missing RoCha module: {name}`, 0)
+		end
+		return require(target)
+	end
+	return require("./" .. name)
+end
+
+local Schema = load("Schema")
+
 --[=[
 	Semantic version of the installed RoCha package.
 	@prop VERSION string
@@ -22,6 +37,14 @@ local RoCha = {}
 	@readonly
 ]=]
 RoCha.VERSION = "0.1.0"
+
+--[=[
+	Schema validation module.
+	@prop Schema Schema
+	@within RoCha
+	@readonly
+]=]
+RoCha.Schema = Schema
 
 table.freeze(RoCha)
 

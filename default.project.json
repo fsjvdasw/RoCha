@@ -1,6 +1,9 @@
 {
 	"name": "RoCha",
 	"tree": {
-		"$path": "src"
+		"$path": "src/RoCha.luau",
+		"Schema": {
+			"$path": "src/Schema.luau"
+		}
 	}
 }
